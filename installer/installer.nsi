@@ -31,14 +31,13 @@ RequestExecutionLevel admin
 
 SetCompressor /SOLID lzma
 
-SetRegView ${REGVIEW}
-
 ; ============================================
 ; Installer
 ; ============================================
 
 Section "Install"
 
+    SetRegView ${REGVIEW}
     SetShellVarContext all
 
     SetOutPath "$INSTDIR"
@@ -85,6 +84,7 @@ SectionEnd
 
 Section "Uninstall"
 
+    SetRegView ${REGVIEW}
     SetShellVarContext all
 
     Delete "$SMPROGRAMS\CaptureStream2\CaptureStream2.lnk"
