@@ -40,16 +40,16 @@ Section "Install"
     SetRegView ${REGVIEW}
     SetShellVarContext all
 
-    SetOutPath "$INSTDIR\License"
-    File /r "${INPUT_DIR}\License\*.*"
-
     SetOutPath "$INSTDIR"
 
     ; アプリケーションファイル
-;    File /r "${INPUT_DIR}\*"
     File "${INPUT_DIR}\CaptureStream2.exe"
     File "${INPUT_DIR}\ffmpeg.exe"
     File "${INPUT_DIR}\stylesheet-win.qss"
+
+    SetOutPath "$INSTDIR\License"
+    File /r "${INPUT_DIR}\License\*.*"
+    
     ; アンインストーラー
     WriteUninstaller "$INSTDIR\Uninstall.exe"
 
