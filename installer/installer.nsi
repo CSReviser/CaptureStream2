@@ -40,6 +40,9 @@ Section "Install"
     SetRegView ${REGVIEW}
     SetShellVarContext all
 
+    SetOutPath "$INSTDIR\License"
+    File /r "${INPUT_DIR}\License\*.*"
+
     SetOutPath "$INSTDIR"
 
     ; アプリケーションファイル
