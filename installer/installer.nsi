@@ -43,8 +43,10 @@ Section "Install"
     SetOutPath "$INSTDIR"
 
     ; アプリケーションファイル
-    File /r "${INPUT_DIR}\*"
-
+;    File /r "${INPUT_DIR}\*"
+    File "${INPUT_DIR}\CaptureStream2.exe"
+    File "${INPUT_DIR}\ffmpeg.exe"
+    File "${INPUT_DIR}\stylesheet-win.qss"
     ; アンインストーラー
     WriteUninstaller "$INSTDIR\Uninstall.exe"
 
