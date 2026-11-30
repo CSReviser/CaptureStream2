@@ -10,6 +10,12 @@
     !define INPUT_DIR "dist"
 !endif
 
+!ifndef OUTPUT_DIR
+    !define OUTPUT_DIR "."
+!endif
+
+OutFile "${OUTPUT_DIR}/CaptureStream2-${ARCH}-Setup.exe"
+
 ; アーキテクチャ
 !ifdef X64
     !define ARCH "x64"
