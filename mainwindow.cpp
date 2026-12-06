@@ -1420,10 +1420,10 @@ void MainWindow::setupLatestVersionLabel()
     
     m_latestVersionLabel->setStyleSheet(
         "QLabel {"
-        "    font-family: Meiryo, serif;"
+//        "    font-family: Meiryo, serif;"
         "    color: white;"
         "    font-weight: bold;"
-        "    font-size: 9pt;"
+//        "    font-size: 9pt;"
         "    padding-left: 5px;"
         "}"
     );
