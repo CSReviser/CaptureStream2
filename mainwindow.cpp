@@ -66,6 +66,7 @@
 #include <QProcessEnvironment>
 #include <QWidget>
 #include <QTimer>
+#include <QVersionNumber>
 
 namespace {
 
@@ -92,8 +93,63 @@ bool MainWindow::multi_gui_flag;
 		
 MainWindow::MainWindow( Settings& settings, QWidget *parent )
 		: QMainWindow( parent ), ui( new Ui::MainWindowClass ), recordingCore( NULL )
-		, settings(settings) {
-	
+		, settings(settings), m_latestVersionChecker(m_networkClient) {
+
+    // 取得完了
+/*
+    connect(
+        &m_latestVersionChecker,
+        &LatestVersionChecker::finished,
+        this,
+        [this](bool success) {
+
+            if (!success) {
+                qDebug() << "Version check failed:"
+                         << m_latestVersionChecker.errorString();
+                return;
+            }
+
+            const QString latest =
+                m_latestVersionChecker.latestVersion();
+
+            qDebug() << "Latest version:" << latest;
+
+            // ここで現在のバージョンと比較
+        }
+    );
+*/
+connect(
+    &m_latestVersionChecker,
+    &LatestVersionChecker::finished,
+    this,
+    [this](bool success) {
+
+        if (!success) {
+            qDebug() << "Latest version check failed";
+            return;
+        }
+//        setupLatestVersionLabel();
+//	int r = compareVersions( Constants::AppVersion, m_latestVersionChecker.latestVersion() );
+//	if ( r < 0 )
+//		this->setWindowTitle( this->windowTitle() + QString("  upgrade!" ) );
+        showLatestVersion(
+           m_latestVersionChecker.latestVersion()
+        );
+    }
+);
+
+
+QTimer::singleShot(
+    1000,
+    this,
+    [this]() {
+        m_latestVersionChecker.request();
+    }
+);
+
+	// バージョン取得開始
+//	m_latestVersionChecker.request();
+    
 	ui->setupUi( this );
 	
 	// 外観適用
@@ -123,18 +179,25 @@ MainWindow::MainWindow( Settings& settings, QWidget *parent )
 	QString ver_tmp2 = ver_tmp1.remove("/");
 //	QString ver_tmp3 = Utility::getLatest_version();
 
+            const QString latest =
+                m_latestVersionChecker.latestVersion();
+
+            qDebug() << "Latest version:" << latest;
+
+/*
 	QString url =
 	    "https://api.github.com/repos/CSReviser/CaptureStream2/releases/latest";
 	QByteArray res = m_client.getSync(QUrl(url), 100, 20);
 	QString ver_tmp3 = Utility::parseLatestVersion(res);
-
+*/
 //	NetworkClient client;
 //	QString ver_tmp3 = Utility::getLatest_version(client);
-	
+	QString ver_tmp3 = m_latestVersionChecker.latestVersion();	
 	int current_version = ver_tmp2.toInt();
 	int Latest_version = ver_tmp3.left(8).toInt();
 	if ( Latest_version > current_version )
 		this->setWindowTitle( this->windowTitle() + QString("  upgrade!" ) );
+		
 	menuBar()->setNativeMenuBar(false);
 #ifdef Q_OS_MACOS		// Macのウィンドウメニュー切り替え
 	menuBar()->setNativeMenuBar(settings.checked[QString::fromUtf8(Constants::KEY_MAC_MENUBAR)]);
@@ -218,6 +281,9 @@ MainWindow::MainWindow( Settings& settings, QWidget *parent )
 	            s.audioExtension = text;
 	        });
 	
+    setupLatestVersionLabel();
+    setupUpdateMenu();
+
 	//action = new QAction( QString::fromUtf8( "スクランブル文字列..." ), this );
 	//connect( action, SIGNAL( triggered() ), this, SLOT( customizeScramble() ) );
 	//customizeMenu->addAction( action );
@@ -674,13 +740,32 @@ void MainWindow::homepageOpen() {
 //	QByteArray res = m_client.getSync(QUrl(url), 100, 20);
 //	QString latestVersionRaw = Utility::parseLatestVersion(res);
 	NetworkClient client;
-	QString latestVersionRaw = Utility::getLatest_version(client);
+//	QString latestVersionRaw = Utility::getLatest_version(client);
+	
+	QString latestVersionRaw = 
+                m_latestVersionChecker.latestVersion();
 
 	QString latestVersionFormatted = latestVersionRaw.left(4) + "/" + latestVersionRaw.mid(4, 2) + "/" + latestVersionRaw.mid(6, 2);
 
 	int currentVersion = versionStr.remove("/").toInt();
 	int latestVersion = latestVersionRaw.left(8).toInt();
+	
+	int r = compareVersions( Constants::AppVersion, m_latestVersionChecker.latestVersion() );
 
+	QString message;
+	if ( r == 0 ) {
+		message = QString::fromUtf8("最新版です\n現在：") + Constants::AppVersion +
+		          QString::fromUtf8("\n表示しますか？");
+	} else if ( r < 0 ) {
+		message = QString::fromUtf8("最新版があります\n現在：") + Constants::AppVersion +
+		          QString::fromUtf8("\n最新：") + latestVersionFormatted +
+		          QString::fromUtf8("\n表示しますか？");
+	} else {
+		message = QString::fromUtf8("最新版を確認して下さい\n現在：") + Constants::AppVersion +
+		          QString::fromUtf8("\n表示しますか？");
+	}
+
+/*	
 	QString message;
 	if (latestVersion > currentVersion) {
 		message = QString::fromUtf8("最新版があります\n現在：") + Constants::AppVersion +
@@ -693,7 +778,7 @@ void MainWindow::homepageOpen() {
 		message = QString::fromUtf8("最新版です\n現在：") + Constants::AppVersion +
 		          QString::fromUtf8("\n表示しますか？");
 	}
-
+*/
 	int res = QMessageBox::question(this, tr("ホームページ表示"), message);
 	if (res == QMessageBox::Yes) {
 		openUrlWithFallbackDialog(QUrl("https://csreviser.github.io/CaptureStream2/", QUrl::TolerantMode),this);
@@ -1314,3 +1399,187 @@ bool MainWindow::guiFlagValue(const QString& key) const
 
     return false;
 }
+
+void MainWindow::setupLatestVersionLabel()
+{
+    m_latestVersionLabel = new QLabel(this);
+
+    m_latestVersionLabel->setAlignment(
+        Qt::AlignLeft | Qt::AlignVCenter
+    );
+
+    m_latestVersionLabel->setTextFormat(Qt::RichText);
+
+    // リンクのマウス操作を有効化
+    m_latestVersionLabel->setTextInteractionFlags(
+        Qt::TextBrowserInteraction
+    );
+
+    // クリック時に外部ブラウザで開く
+    m_latestVersionLabel->setOpenExternalLinks(true);
+    
+    m_latestVersionLabel->setStyleSheet(
+        "QLabel {"
+        "    font-family: Meiryo, serif;"
+        "    color: white;"
+        "    font-weight: bold;"
+        "    font-size: 9pt;"
+        "    padding-left: 5px;"
+        "}"
+    );
+
+    m_latestVersionLabel->clear();
+
+    // 左側に配置し、残りの幅を使用
+    statusBar()->addWidget(m_latestVersionLabel, 1);
+}
+
+void MainWindow::showLatestVersion(
+    const QString& latestVersion)
+{
+    if (latestVersion.isEmpty()) {
+        m_latestVersionLabel->clear();
+        m_updateAction->setVisible(false);
+        return;
+    }
+
+    const QString currentVersion =
+        Constants::AppVersion;
+
+    if (compareVersions(latestVersion, currentVersion) <= 0) {
+        m_latestVersionLabel->clear();
+        m_updateAction->setVisible(false);
+        return;
+    }
+
+    int r = compareVersions( currentVersion, latestVersion );
+	if ( r < 0 )
+		this->setWindowTitle( this->windowTitle() + QString("  upgrade!" ) );
+
+    if ( r >= 0) {
+        m_latestVersionLabel->clear();
+        return;
+    }
+    // 新しいバージョンがある場合だけ表示
+    QString latestVersionFormatted = latestVersion.left(4) + "/" + latestVersion.mid(4, 2) + "/" + latestVersion.mid(6, 2);
+    // StatusBarの表示
+    m_latestVersionLabel->setText(
+        QStringLiteral("最新バージョン: %1")
+            .arg(latestVersionFormatted)
+    );
+
+    // Updateメニューを表示
+    m_updateAction->setVisible(true);
+
+    m_updateAction->setToolTip(
+        QStringLiteral("最新バージョン %1 が公開されています")
+            .arg(latestVersionFormatted)
+    );
+}
+
+/*
+void MainWindow::showLatestVersion(
+    const QString& latestVersion)
+{
+    if (latestVersion.isEmpty()) {
+        m_latestVersionLabel->clear();
+        return;
+    }
+
+    const QString currentVersion =
+        Constants::AppVersion;
+        
+    int r = compareVersions( currentVersion, latestVersion );
+	if ( r < 0 )
+		this->setWindowTitle( this->windowTitle() + QString("  upgrade!" ) );
+
+    if ( r >= 0) {
+        m_latestVersionLabel->clear();
+        return;
+    }
+
+    // 新しいバージョンがある場合だけ表示
+    QString latestVersionFormatted = latestVersion.left(4) + "/" + latestVersion.mid(4, 2) + "/" + latestVersion.mid(6, 2);
+   
+    statusBar()->showMessage(
+        QStringLiteral("最新バージョン： %1")
+            .arg(latestVersionFormatted)
+    );
+
+    statusBar()->setStyleSheet(
+        "QStatusBar { color: white;　font-weight: bold; font-size: 11pt; padding-left: 15px　}"
+    );
+
+    m_latestVersionLabel->setText(
+       QStringLiteral("最新バージョン: %1")
+           .arg(latestVersionFormatted)
+    );
+
+}
+*/
+void MainWindow::setupUpdateMenu()
+{
+    m_updateAction = new QAction(
+        QStringLiteral("最新版入手"), this
+    );
+
+    m_updateAction->setVisible(false);
+
+    m_updateAction->setToolTip(
+        QStringLiteral("新しいバージョンが公開されています")
+    );
+
+    m_updateAction->setMenuRole(QAction::NoRole);
+
+    m_updateAction->setFont(
+        QFont(QString(), -1, QFont::Bold)
+    );
+
+    menuBar()->addAction(m_updateAction);
+
+    connect(
+        m_updateAction,
+        &QAction::triggered,
+        this,
+        []() {
+            QDesktopServices::openUrl(
+                QUrl(
+                    "https://csreviser.github.io/"
+                    "CaptureStream2/#実行ファイル-1"
+                )
+            );
+        }
+    );
+}
+
+int MainWindow::compareVersions(
+    const QString& version1,
+    const QString& version2)
+{
+    auto normalize = [](QString version) {
+
+        version.remove(
+            QRegularExpression("^[vV]")
+        );
+
+        version.replace('/', '.');
+        version.replace('-', '.');
+
+        return version;
+    };
+
+    const QVersionNumber v1 =
+        QVersionNumber::fromString(normalize(version1));
+
+    const QVersionNumber v2 =
+        QVersionNumber::fromString(normalize(version2));
+
+    if (v1.isNull() || v2.isNull()) {
+        qWarning() << "Invalid version:"
+                   << version1 << version2;
+        return 0;
+    }
+
+    return QVersionNumber::compare(v1, v2);
+}
+

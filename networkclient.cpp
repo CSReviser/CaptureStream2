@@ -36,9 +36,20 @@ NetworkClient::NetworkClient(QObject* parent)
 {
 }
 
+//QNetworkReply* NetworkClient::get(const QUrl& url)
+//{
+//    QNetworkRequest request(url);
+//    return m_manager.get(request);
+//}
+
 QNetworkReply* NetworkClient::get(const QUrl& url)
 {
-    QNetworkRequest request(url);
+    return get(QNetworkRequest(url));
+}
+
+QNetworkReply* NetworkClient::get(
+    const QNetworkRequest& request)
+{
     return m_manager.get(request);
 }
 

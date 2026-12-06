@@ -807,7 +807,7 @@
   </widget>
   <widget class="QStatusBar" name="statusBar">
    <property name="enabled">
-    <bool>false</bool>
+    <bool>fales</bool>
    </property>
   </widget>
  </widget>

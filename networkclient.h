@@ -38,11 +38,11 @@ public:
     explicit NetworkClient(QObject* parent = nullptr);
 
     QNetworkReply* get(const QUrl& url);
+    QNetworkReply* get(const QNetworkRequest& request);
 
     QByteArray getSync(const QUrl& url,
                        int timeoutMs = 1000,
                        int maxRetry = 3);
-              
 
 signals:
     void requestFinished(QNetworkReply* reply);

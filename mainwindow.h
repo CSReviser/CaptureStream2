@@ -36,10 +36,12 @@
 #include <QMutex>
 #include <QStringList>
 #include <QToolButton>
+#include <QLabel>
 #include "messagewindow.h"
 #include "settings.h"
 #include "runtimeconfig.h"
 #include "networkclient.h"
+#include "latestversionchecker.h"
 
 class RecordingCore;
 //class RecordingCore;
@@ -127,6 +129,18 @@ private:
 	int id_List_flag;
 	NetworkClient m_client;
 	void setApplicationModeLabel();
+	
+	NetworkClient m_networkClient;
+	LatestVersionChecker m_latestVersionChecker;
+	
+	QAction* m_updateAction = nullptr;
+	QPushButton* m_latestVersionButton = nullptr;
+	QLabel* m_latestVersionLabel = nullptr;
+	void setupUpdateMenu();
+
+	void setupLatestVersionLabel();
+	void showLatestVersion(const QString& latestVersion);
+	int compareVersions(const QString& version1, const QString& version2);
 	
 // ===== Appearance =====
 	void applyApplicationAppearance();
