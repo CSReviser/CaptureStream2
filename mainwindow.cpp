@@ -750,7 +750,8 @@ void MainWindow::homepageOpen() {
 	int currentVersion = versionStr.remove("/").toInt();
 	int latestVersion = latestVersionRaw.left(8).toInt();
 	
-	int r = compareVersions( Constants::AppVersion, m_latestVersionChecker.latestVersion() );
+//	int r = compareVersions( Constants::AppVersion, m_latestVersionChecker.latestVersion() );
+	int r = compareVersions( Constants::AppVersion, latestVersionFormatted );
 
 	QString message;
 	if ( r == 0 ) {
@@ -1443,16 +1444,18 @@ void MainWindow::showLatestVersion(
         return;
     }
 
+    QString latestVersionFormatted = latestVersion.left(4) + "/" + latestVersion.mid(4, 2) + "/" + latestVersion.mid(6, 2);
+
     const QString currentVersion =
         Constants::AppVersion;
 
-    if (compareVersions(latestVersion, currentVersion) <= 0) {
+    if (compareVersions(latestVersionFormatted, currentVersion) <= 0) {
         m_latestVersionLabel->clear();
         m_updateAction->setVisible(false);
         return;
     }
 
-    int r = compareVersions( currentVersion, latestVersion );
+    int r = compareVersions( currentVersion, latestVersionFormatted );
 	if ( r < 0 )
 		this->setWindowTitle( this->windowTitle() + QString("  upgrade!" ) );
 
@@ -1461,7 +1464,7 @@ void MainWindow::showLatestVersion(
         return;
     }
     // 新しいバージョンがある場合だけ表示
-    QString latestVersionFormatted = latestVersion.left(4) + "/" + latestVersion.mid(4, 2) + "/" + latestVersion.mid(6, 2);
+
     // StatusBarの表示
     m_latestVersionLabel->setText(
         QStringLiteral("最新バージョン: %1")
