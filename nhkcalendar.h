@@ -73,6 +73,10 @@ public:
     static QDate getBroadcastDate(int fiscalYear, int month, int day);
     static int getFiscalYear(const QDate& date);
     static QDate getFiscalStart(int fiscalYear);
+    
+    static QDate getFirstWeekday(const QDate& base, int days, Qt::DayOfWeek weekday);
+    static QDate getQuarterStart(int fiscalYear, int quarter);
+    static QDate getHalfYearStart(int fiscalYear, int half);
 
 
     static QString updateHdateByProgram(const QString& originalHdate,

@@ -37,6 +37,7 @@
 #include <QStringList>
 #include <QToolButton>
 #include <QLabel>
+#include <QMenu>
 #include "messagewindow.h"
 #include "settings.h"
 #include "runtimeconfig.h"
@@ -136,6 +137,7 @@ private:
 	QAction* m_updateAction = nullptr;
 	QPushButton* m_latestVersionButton = nullptr;
 	QLabel* m_latestVersionLabel = nullptr;
+	QMenu* m_updateMenu = nullptr;
 	void setupUpdateMenu();
 
 	void setupLatestVersionLabel();

@@ -56,6 +56,7 @@ struct Metadata {
     QString album;
     QString date;
     QString genre;
+    QString track;
 };
 
 // =========================

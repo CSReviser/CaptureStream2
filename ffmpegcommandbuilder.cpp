@@ -118,6 +118,10 @@ QStringList FfmpegCommandBuilder::build(
     if (!req.meta.genre.isEmpty()) {
         args << "-metadata" << "genre=" + req.meta.genre;
     }
+    
+    if (!req.meta.track.isEmpty()) {
+    args << "-metadata" << "track=" + req.meta.track;
+    }
 
     // =========================
     // サムネイル埋め込み

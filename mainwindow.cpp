@@ -1525,7 +1525,7 @@ void MainWindow::setupUpdateMenu()
     m_updateAction = new QAction(
         QStringLiteral("最新版入手"), this
     );
-
+    
     m_updateAction->setVisible(false);
 
     m_updateAction->setToolTip(
@@ -1555,6 +1555,44 @@ void MainWindow::setupUpdateMenu()
     );
 }
 
+
+/*
+void MainWindow::setupUpdateMenu()
+{
+
+    m_updateMenu = new QMenu(
+        QStringLiteral("最新版入手"), this
+    );
+
+    QAction* releaseAction =
+        m_updateMenu->addAction(
+            QStringLiteral("Open Release Page")
+        );
+
+    releaseAction->setMenuRole(QAction::NoRole);
+
+    menuBar()->addMenu(m_updateMenu);
+
+    // 初期状態では非表示
+    m_updateMenu->menuAction()->setVisible(false);
+
+    connect(
+        releaseAction,
+        &QAction::triggered,
+        this,
+        []() {
+            QDesktopServices::openUrl(
+                QUrl(
+                    QStringLiteral(
+                    "https://csreviser.github.io/"
+                    "CaptureStream2/#実行ファイル-1"
+                    )
+                )
+            );
+        }
+    );
+}
+*/ 
 int MainWindow::compareVersions(
     const QString& version1,
     const QString& version2)

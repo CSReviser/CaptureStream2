@@ -107,6 +107,87 @@ int NHKCalendar::getFiscalYear(const QDate& date)
 }
 
 // ========================================
+// 指定日から指定日数以内の指定曜日を取得
+// ========================================
+QDate NHKCalendar::getFirstWeekday(
+    const QDate& base,
+    int days,
+    Qt::DayOfWeek weekday)
+{
+    if (!base.isValid() || days <= 0) {
+        return {};
+    }
+
+    for (int i = 0; i < days; ++i) {
+        QDate d = base.addDays(i);
+
+        if (d.dayOfWeek() == weekday) {
+            return d;
+        }
+    }
+
+    return {};
+}
+
+// ========================================
+// 四半期開始日
+// ========================================
+QDate NHKCalendar::getQuarterStart(
+    int fiscalYear,
+    int quarter)
+{
+    switch (quarter) {
+    case 1:
+        return getFirstWeekday(
+            QDate(fiscalYear, 3, 29),
+            7,
+            Qt::Monday);
+
+    case 2:
+        return getFirstWeekday(
+            QDate(fiscalYear, 6, 29),
+            7,
+            Qt::Monday);
+
+    case 3:
+        return getFirstWeekday(
+            QDate(fiscalYear, 9, 28),
+            7,
+            Qt::Monday);
+
+    case 4:
+        return getFirstWeekday(
+            QDate(fiscalYear + 1, 1, 1),
+            7,
+            Qt::Monday);
+
+    default:
+        return {};
+    }
+}
+
+
+// ========================================
+// 半期開始日
+// half: 1 = 前期、2 = 後期
+// ========================================
+QDate NHKCalendar::getHalfYearStart(
+    int fiscalYear,
+    int half)
+{
+    switch (half) {
+    case 1:
+        return getQuarterStart(fiscalYear, 1);
+
+    case 2:
+        return getQuarterStart(fiscalYear, 3);
+
+    default:
+        return {};
+    }
+}
+
+// ========================================
 // "3月26日放送分" → month/day
 // ========================================
 bool NHKCalendar::parseMonthDay(const QString& str, int& month, int& day)
