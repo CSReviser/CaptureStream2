@@ -295,11 +295,10 @@ QTimer::singleShot(
 			);
 */			
 		}
-	} else {
-	    setupUpdateMenu();
 	} 
-    setupLatestVersionLabel();
-//    setupUpdateMenu();
+	
+	setupLatestVersionLabel();
+	setupUpdateMenu();
 
 	//action = new QAction( QString::fromUtf8( "スクランブル文字列..." ), this );
 	//connect( action, SIGNAL( triggered() ), this, SLOT( customizeScramble() ) );
