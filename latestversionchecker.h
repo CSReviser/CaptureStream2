@@ -32,13 +32,14 @@ public:
 
     // 取得結果
     QString latestVersion() const;
-
+    QString latestVersionFormatted() const;
+    
     // 取得状態
     Status status() const;
 
     // 最後のエラー
     QString errorString() const;
-
+    
 signals:
     void statusChanged(Status status);
 

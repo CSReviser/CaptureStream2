@@ -29,7 +29,8 @@ namespace Constants {
     // ===== アプリ情報 =====
     extern const char* const AppName;
     extern const char* const AppVersion;
-
+    extern const char* const KEY_LATEST_VERSION;
+    
     // ===== INI ファイル名 =====
     extern const char* const IniFileName;
     

@@ -73,6 +73,12 @@ QString LatestVersionChecker::latestVersion() const
     return m_latestVersion;
 }
 
+QString LatestVersionChecker::latestVersionFormatted() const
+{
+    return m_latestVersion.left(4) + "/" + m_latestVersion.mid(4, 2) + "/" + m_latestVersion.mid(6, 2);
+
+}
+
 LatestVersionChecker::Status
 LatestVersionChecker::status() const
 {

@@ -77,7 +77,8 @@ public:
     static QDate getFirstWeekday(const QDate& base, int days, Qt::DayOfWeek weekday);
     static QDate getQuarterStart(int fiscalYear, int quarter);
     static QDate getHalfYearStart(int fiscalYear, int half);
-
+    static int getQuarter(const QDate& date);
+    static int getHalfYear(const QDate& date);
 
     static QString updateHdateByProgram(const QString& originalHdate,
                                           const QString& cid,

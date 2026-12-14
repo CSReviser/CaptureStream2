@@ -95,29 +95,6 @@ MainWindow::MainWindow( Settings& settings, QWidget *parent )
 		: QMainWindow( parent ), ui( new Ui::MainWindowClass ), recordingCore( NULL )
 		, settings(settings), m_latestVersionChecker(m_networkClient) {
 
-    // 取得完了
-/*
-    connect(
-        &m_latestVersionChecker,
-        &LatestVersionChecker::finished,
-        this,
-        [this](bool success) {
-
-            if (!success) {
-                qDebug() << "Version check failed:"
-                         << m_latestVersionChecker.errorString();
-                return;
-            }
-
-            const QString latest =
-                m_latestVersionChecker.latestVersion();
-
-            qDebug() << "Latest version:" << latest;
-
-            // ここで現在のバージョンと比較
-        }
-    );
-*/
 connect(
     &m_latestVersionChecker,
     &LatestVersionChecker::finished,
@@ -128,12 +105,9 @@ connect(
             qDebug() << "Latest version check failed";
             return;
         }
-//        setupLatestVersionLabel();
-//	int r = compareVersions( Constants::AppVersion, m_latestVersionChecker.latestVersion() );
-//	if ( r < 0 )
-//		this->setWindowTitle( this->windowTitle() + QString("  upgrade!" ) );
         showLatestVersion(
-           m_latestVersionChecker.latestVersion()
+//           m_latestVersionChecker.latestVersion()
+           m_latestVersionChecker.latestVersionFormatted()
         );
     }
 );
@@ -198,10 +172,11 @@ QTimer::singleShot(
 	if ( Latest_version > current_version )
 		this->setWindowTitle( this->windowTitle() + QString("  upgrade!" ) );
 		
-	menuBar()->setNativeMenuBar(false);
+	bool native = false;
 #ifdef Q_OS_MACOS		// Macのウィンドウメニュー切り替え
-	menuBar()->setNativeMenuBar(settings.checked[QString::fromUtf8(Constants::KEY_MAC_MENUBAR)]);
+	native = settings.checked[QString::fromUtf8(Constants::KEY_MAC_MENUBAR)];
 #endif
+	menuBar()->setNativeMenuBar(native);
 
 //#if !defined( Q_OS_MACOS ) && !defined( Q_OS_WIN )
 	QPoint bottomLeft = geometry().bottomLeft();
@@ -274,12 +249,45 @@ QTimer::singleShot(
 	action = new QAction( QString::fromUtf8( "設定削除（終了）..." ), this );
 	connect( action, SIGNAL( triggered() ), this, SLOT( closeEvent2() ) );
 	customizeMenu->addAction( action );
-
+	
 	connect(ui->comboBox_extension, &QComboBox::currentTextChanged,
 	        this, [](const QString& text){
 	            auto &s = Settings::instance();
 	            s.audioExtension = text;
 	        });
+
+	if(native){
+		const QString latestVersion = Settings::instance().latestVersion();
+		const QString currentVersion = Constants::AppVersion;
+		int r = compareVersions( currentVersion, latestVersion );
+
+		if (!latestVersion.isEmpty() && r < 0 ) {
+			m_updateAction = new QAction(
+	   			QStringLiteral("最新版入手"), this
+			);
+
+			m_updateAction->setMenuRole(QAction::NoRole);
+
+   			 // ★ メニューバーに追加する前に表示状態を確定
+			m_updateAction->setVisible(true);
+
+			menuBar()->addAction(m_updateAction);
+
+			connect(
+			    m_updateAction,
+			    &QAction::triggered,
+			    this,
+			    []() {
+			         QDesktopServices::openUrl(
+			            QUrl(QStringLiteral(
+			                    "https://csreviser.github.io/"
+			                    "CaptureStream2/#実行ファイル-1"
+		  	          ))
+			         );
+			    }
+			);
+		}
+	}
 	
     setupLatestVersionLabel();
     setupUpdateMenu();
@@ -744,8 +752,9 @@ void MainWindow::homepageOpen() {
 	
 	QString latestVersionRaw = 
                 m_latestVersionChecker.latestVersion();
-
-	QString latestVersionFormatted = latestVersionRaw.left(4) + "/" + latestVersionRaw.mid(4, 2) + "/" + latestVersionRaw.mid(6, 2);
+	QString latestVersionFormatted = 
+                m_latestVersionChecker.latestVersionFormatted();
+//	QString latestVersionFormatted = latestVersionRaw.left(4) + "/" + latestVersionRaw.mid(4, 2) + "/" + latestVersionRaw.mid(6, 2);
 
 	int currentVersion = versionStr.remove("/").toInt();
 	int latestVersion = latestVersionRaw.left(8).toInt();
@@ -1438,31 +1447,30 @@ void MainWindow::setupLatestVersionLabel()
 void MainWindow::showLatestVersion(
     const QString& latestVersion)
 {
+    auto &settings = Settings::instance();
     if (latestVersion.isEmpty()) {
         m_latestVersionLabel->clear();
         m_updateAction->setVisible(false);
         return;
     }
 
-    QString latestVersionFormatted = latestVersion.left(4) + "/" + latestVersion.mid(4, 2) + "/" + latestVersion.mid(6, 2);
-
-    const QString currentVersion =
-        Constants::AppVersion;
-
-    if (compareVersions(latestVersionFormatted, currentVersion) <= 0) {
-        m_latestVersionLabel->clear();
-        m_updateAction->setVisible(false);
-        return;
-    }
-
+//    QString latestVersionFormatted = latestVersion.left(4) + "/" + latestVersion.mid(4, 2) + "/" + latestVersion.mid(6, 2);
+     QString latestVersionFormatted = latestVersion;
+    const QString currentVersion = Constants::AppVersion;
     int r = compareVersions( currentVersion, latestVersionFormatted );
-	if ( r < 0 )
-		this->setWindowTitle( this->windowTitle() + QString("  upgrade!" ) );
-
+    
     if ( r >= 0) {
         m_latestVersionLabel->clear();
+        m_updateAction->setVisible(false);
+        settings.setLatestVersion(QString());
         return;
     }
+    
+    if ( r < 0 ){
+		this->setWindowTitle( this->windowTitle() + QString("  upgrade!" ) );
+		settings.setLatestVersion(latestVersionFormatted);
+    }
+
     // 新しいバージョンがある場合だけ表示
 
     // StatusBarの表示
@@ -1480,46 +1488,6 @@ void MainWindow::showLatestVersion(
     );
 }
 
-/*
-void MainWindow::showLatestVersion(
-    const QString& latestVersion)
-{
-    if (latestVersion.isEmpty()) {
-        m_latestVersionLabel->clear();
-        return;
-    }
-
-    const QString currentVersion =
-        Constants::AppVersion;
-        
-    int r = compareVersions( currentVersion, latestVersion );
-	if ( r < 0 )
-		this->setWindowTitle( this->windowTitle() + QString("  upgrade!" ) );
-
-    if ( r >= 0) {
-        m_latestVersionLabel->clear();
-        return;
-    }
-
-    // 新しいバージョンがある場合だけ表示
-    QString latestVersionFormatted = latestVersion.left(4) + "/" + latestVersion.mid(4, 2) + "/" + latestVersion.mid(6, 2);
-   
-    statusBar()->showMessage(
-        QStringLiteral("最新バージョン： %1")
-            .arg(latestVersionFormatted)
-    );
-
-    statusBar()->setStyleSheet(
-        "QStatusBar { color: white;　font-weight: bold; font-size: 11pt; padding-left: 15px　}"
-    );
-
-    m_latestVersionLabel->setText(
-       QStringLiteral("最新バージョン: %1")
-           .arg(latestVersionFormatted)
-    );
-
-}
-*/
 void MainWindow::setupUpdateMenu()
 {
     m_updateAction = new QAction(

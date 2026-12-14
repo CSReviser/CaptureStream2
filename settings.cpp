@@ -168,6 +168,8 @@ void Settings::load()
 
     ini.endGroup();
 
+    // ===== Latest Version =====    
+    m_latestVersion = ini.value(Constants::KEY_LATEST_VERSION).toString();
 }
 
 void Settings::save()
@@ -268,6 +270,12 @@ void Settings::save()
 
     ini.endGroup();
     
+    // ===== Latest Version =====
+    if (m_latestVersion.isEmpty()) {
+        ini.remove(Constants::KEY_LATEST_VERSION);
+    } else {
+        ini.setValue(Constants::KEY_LATEST_VERSION, m_latestVersion);
+    }
 }
 
 /* ============================================================
@@ -620,3 +628,32 @@ void Settings::setUseExternalIcons(bool enabled)
     m_useExternalIcons = enabled;
 }
 
+/* ============================================================
+ *  Latest Version
+ * ============================================================ */
+
+QString Settings::latestVersion() const
+{
+    return m_latestVersion;
+}
+
+void Settings::setLatestVersion(const QString &version)
+{
+    if (settingsDeleted)
+        return;
+
+    if (m_latestVersion == version)
+        return;
+
+    m_latestVersion = version;
+
+    QSettings ini(iniFilePath(), QSettings::IniFormat);
+
+    if (version.isEmpty()) {
+        ini.remove(Constants::KEY_LATEST_VERSION);
+    } else {
+        ini.setValue(Constants::KEY_LATEST_VERSION, version);
+    }
+
+    ini.sync();
+}

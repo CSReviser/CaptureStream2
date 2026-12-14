@@ -63,6 +63,10 @@ public:
     QString audioExtension;
     QString ffmpegFolder;
     QString saveFolder;
+    
+    // 最新バージョン
+    QString latestVersion() const;
+    void setLatestVersion(const QString &version);
 
     // ===== ProgramDefinition の値（checked / id / label）=====
     // keyChecked → checked
@@ -132,6 +136,8 @@ private:
      
     static bool settingsDeleted;
     bool m_isPortableMode = false; 
+    
+    QString m_latestVersion;
     
     // ===== Appearance =====
     QString m_theme;

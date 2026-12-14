@@ -107,6 +107,45 @@ int NHKCalendar::getFiscalYear(const QDate& date)
 }
 
 // ========================================
+// QDate → 四半期（1～4）
+// ========================================
+int NHKCalendar::getQuarter(
+    const QDate& date)
+{
+    if (!date.isValid()) {
+        return 0;
+    }
+
+    const int fiscalYear = getFiscalYear(date);
+
+    for (int q = 4; q >= 1; --q) {
+        const QDate start =
+            getQuarterStart(fiscalYear, q);
+
+        if (date >= start) {
+            return q;
+        }
+    }
+
+    return 0;
+}
+
+// ========================================
+// QDate → 半期（1=前期、2=後期）
+// ========================================
+int NHKCalendar::getHalfYear(
+    const QDate& date)
+{
+    const int quarter = getQuarter(date);
+
+    if (quarter == 0) {
+        return 0;
+    }
+
+    return (quarter <= 2) ? 1 : 2;
+}
+
+// ========================================
 // 指定日から指定日数以内の指定曜日を取得
 // ========================================
 QDate NHKCalendar::getFirstWeekday(
