@@ -256,7 +256,7 @@ QTimer::singleShot(
 	            s.audioExtension = text;
 	        });
 
-	if(native){
+//	if(native){
 		const QString latestVersion = Settings::instance().latestVersion();
 		const QString currentVersion = Constants::AppVersion;
 		int r = compareVersions( currentVersion, latestVersion );
@@ -287,7 +287,7 @@ QTimer::singleShot(
 			    }
 			);
 		}
-	}
+//	}
 	
     setupLatestVersionLabel();
     setupUpdateMenu();
