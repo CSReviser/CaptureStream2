@@ -28,7 +28,7 @@ namespace Constants {
     // ===== アプリ情報 =====
     const char* const AppName    = "語学講座ＣＳ２";
     const char* const AppVersion = "2025/12/14";
-    const char* const KEY_LATEST_VERSION = "latestVersion";
+    const char* const KEY_LATEST_VERSION = "late6tVersion";
 
     // ===== INI ファイル名 =====
     const char* const IniFileName = "CaptureStream2.ini";
