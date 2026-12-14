@@ -256,7 +256,7 @@ QTimer::singleShot(
 	            s.audioExtension = text;
 	        });
 
-//	if(native){
+	if(native){
 		const QString latestVersion = Settings::instance().latestVersion();
 		const QString currentVersion = Constants::AppVersion;
 		int r = compareVersions( currentVersion, latestVersion );
@@ -279,7 +279,7 @@ QTimer::singleShot(
 			m_updateAction->setVisible(true);
 
 			menuBar()->addAction(m_updateAction);
-*/
+
 			connect(
 			    m_updateAction,
 			    &QAction::triggered,
@@ -293,11 +293,13 @@ QTimer::singleShot(
 			         );
 			    }
 			);
+*/			
 		}
-//	}
-	
+	} else {
+	    setupUpdateMenu();
+	} 
     setupLatestVersionLabel();
-    setupUpdateMenu();
+//    setupUpdateMenu();
 
 	//action = new QAction( QString::fromUtf8( "スクランブル文字列..." ), this );
 	//connect( action, SIGNAL( triggered() ), this, SLOT( customizeScramble() ) );
@@ -1500,8 +1502,6 @@ void MainWindow::setupUpdateMenu()
     m_updateAction = new QAction(
         QStringLiteral("最新版入手"), this
     );
-    
-    m_updateAction->setVisible(false);
 
     m_updateAction->setToolTip(
         QStringLiteral("新しいバージョンが公開されています")
@@ -1514,7 +1514,7 @@ void MainWindow::setupUpdateMenu()
     );
 
     menuBar()->addAction(m_updateAction);
-
+    m_updateAction->setVisible(false);
     connect(
         m_updateAction,
         &QAction::triggered,
@@ -1531,9 +1531,15 @@ void MainWindow::setupUpdateMenu()
 }
 
 
-/*
+/*   
 void MainWindow::setupUpdateMenu()
 {
+	customizeMenu = menuBar()->addMenu( QString::fromUtf8( "最新版入手" ) );
+	m_updateAction = new QAction( QString::fromUtf8( "ホームページ表示..." ), this );
+	connect( m_updateAction, SIGNAL( triggered() ), this, SLOT( homepageOpen() ) );
+	customizeMenu->addAction( m_updateAction );
+    m_updateAction->setVisible(false);
+    
 
     m_updateMenu = new QMenu(
         QStringLiteral("最新版入手"), this
@@ -1566,6 +1572,7 @@ void MainWindow::setupUpdateMenu()
             );
         }
     );
+   
 }
 */ 
 int MainWindow::compareVersions(
