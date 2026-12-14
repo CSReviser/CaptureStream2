@@ -262,6 +262,13 @@ QTimer::singleShot(
 		int r = compareVersions( currentVersion, latestVersion );
 
 		if (!latestVersion.isEmpty() && r < 0 ) {
+
+	customizeMenu = menuBar()->addMenu( QString::fromUtf8( "最新版入手" ) );
+	action = new QAction( QString::fromUtf8( "ホームページ表示..." ), this );
+	connect( action, SIGNAL( triggered() ), this, SLOT( homepageOpen() ) );
+	customizeMenu->addAction( action );
+
+/*
 			m_updateAction = new QAction(
 	   			QStringLiteral("最新版入手"), this
 			);
@@ -272,7 +279,7 @@ QTimer::singleShot(
 			m_updateAction->setVisible(true);
 
 			menuBar()->addAction(m_updateAction);
-
+*/
 			connect(
 			    m_updateAction,
 			    &QAction::triggered,
