@@ -46,6 +46,43 @@ struct ProgramDefinition {
     const char* objectName;
 };
 
+
+// ===== 番組ID =====
+// ===== English番組ID =====
+extern const char* const PROGRAM_ID_BASIC0;	// 小学生の基礎英語
+extern const char* const PROGRAM_ID_BASIC1;	// 基礎英語 【レベル１】
+extern const char* const PROGRAM_ID_BASIC2;	// 基礎英語 【レベル２】
+extern const char* const PROGRAM_ID_KAIWA;	// ラジオ英会話
+extern const char* const PROGRAM_ID_TIMETRIA;	// 英会話タイムトライアル
+extern const char* const PROGRAM_ID_ENJOY;	// エンジョイ・シンプル・イングリッシュ
+extern const char* const PROGRAM_ID_BUSINESS;	// ラジオビジネス英語
+extern const char* const PROGRAM_ID_GENDAI;	// ニュースで学ぶ「現代英語」
+// ===== その他語学講座番組ID =====
+extern const char* const PROGRAM_ID_FRENCH;	// まいにちフランス語
+extern const char* const PROGRAM_ID_FRENCH_UP;	// まいにちフランス語 応用編
+extern const char* const PROGRAM_ID_FRENCH_LOW;	// まいにちフランス語 入門編
+extern const char* const PROGRAM_ID_GERMAN;	// まいにちドイツ語
+extern const char* const PROGRAM_ID_GERMAN_UP;	// まいにちドイツ語 応用編
+extern const char* const PROGRAM_ID_GERMAN_LOW;	// まいにちドイツ語 入門編
+extern const char* const PROGRAM_ID_SPANIS;	// まいにちスペイン語 
+extern const char* const PROGRAM_ID_SPANIS_UP;	// まいにちスペイン語  応用編
+extern const char* const PROGRAM_ID_SPANIS_LOW;	// まいにちスペイン語  入門編
+extern const char* const PROGRAM_ID_ITALIAN;	// まいにちイタリア語
+extern const char* const PROGRAM_ID_ITALIAN_UP;	// まいにちイタリア語 応用編
+extern const char* const PROGRAM_ID_ITALIAN_LOW;	// まいにちイタリア語 入門編
+extern const char* const PROGRAM_ID_RUSSIAN;	// まいにちロシア語
+extern const char* const PROGRAM_ID_RUSSIAN_UP;	// まいにちロシア語 応用編
+extern const char* const PROGRAM_ID_RUSSIAN_LOW;	// まいにちロシア語 入門編
+extern const char* const PROGRAM_ID_CHINESE;	// まいにち中国語
+extern const char* const PROGRAM_ID_HANGEUL;	// まいにちハングル講座
+extern const char* const PROGRAM_ID_PORTUGUESE;	// ポルトガル語
+// ===== 高校講座番組ID =====
+extern const char* const PROGRAM_ID_HIGH_SCHOOL1;	// 英語コミュニケーションII
+extern const char* const PROGRAM_ID_HIGH_SCHOOL2;	// 英語コミュニケーションIII
+extern const char* const PROGRAM_ID_HIGH_SCHOOL3;	// 論理・表現I
+extern const char* const PROGRAM_ID_HIGH_SCHOOL4;	// 言語文化
+
+    
 // --- 配列の宣言（実体は.cpp） ---
 extern const ProgramDefinition EnglishPrograms[];
 extern const int EnglishCount;
