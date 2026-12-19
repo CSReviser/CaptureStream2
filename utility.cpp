@@ -845,3 +845,11 @@ QIcon Utility::loadBuiltInIcon(
 
     return icon;
 }
+
+QString Utility::formatTrackNumber(int trackNumber)
+{
+    if (trackNumber <= 0)
+        return QString();
+
+    return QStringLiteral("%1").arg(trackNumber, 3, 10, QLatin1Char('0'));
+}

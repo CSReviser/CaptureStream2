@@ -92,7 +92,12 @@ public:
                                                          const QString& cid,
                                                          int earlyThresholdHour = 20);
     
-                         
+// ========================================
+// 放送日 → トラック番号
+// ========================================
+    static int getTrackNumber(
+        const QString& programId,
+        const QDate& broadcastDate);                         
 private:
     // ===== 内部 =====
 

@@ -70,6 +70,7 @@ namespace Utility {
 	QString builtInIconPath(const QString &theme);
 	QString loadBuiltInStyleSheet( const QString &theme);
 	QIcon loadBuiltInIcon(const QString &theme);
+	QString formatTrackNumber(int trackNumber);
 #ifdef Q_OS_MACOS
 	bool isAppTranslocated();
 #endif

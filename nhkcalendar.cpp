@@ -22,6 +22,7 @@
 */
 
 #include "nhkcalendar.h"
+#include "constants_trackrules.h"
 #include <QRegularExpression>
 
 // ========================================
@@ -376,4 +377,113 @@ QString NHKCalendar::updateHdateFromCidForEarlyBroadcast(const QString& original
     QString result = originalHdate;
     result.replace(re, newDatePart);
     return result;
+}
+
+// ========================================
+// 放送日 → トラック番号
+// ========================================
+int NHKCalendar::getTrackNumber(
+    const QString& programId,
+    const QDate& broadcastDate)
+{
+    if (programId.isEmpty() ||
+        !broadcastDate.isValid()) {
+        return 0;
+    }
+
+    // =========================
+    // 番組ルール検索
+    // =========================
+    const Constants::TrackRule* rule = nullptr;
+
+    for (const auto& r : Constants::TRACK_RULES) {
+        if (r.programId == programId) {
+            rule = &r;
+            break;
+        }
+    }
+
+    if (!rule || rule->weekdays.isEmpty()) {
+        return 0;
+    }
+
+    // =========================
+    // 年度取得
+    // =========================
+    const int fiscalYear = getFiscalYear(broadcastDate);
+
+    // =========================
+    // 期間開始日取得
+    // =========================
+    QDate periodStart;
+
+    if (rule->pgcode ==
+        QString::fromLatin1(Constants::TrackPeriod::Annual)) {
+
+        // 年度
+        periodStart = getFiscalStart(fiscalYear);
+
+    } else if (rule->pgcode ==
+               QString::fromLatin1(Constants::TrackPeriod::HalfYear)) {
+
+        // 半期
+        const int half = getHalfYear(broadcastDate);
+
+        if (half == 0) {
+            return 0;
+        }
+
+        periodStart = getHalfYearStart(fiscalYear, half);
+
+    } else if (rule->pgcode ==
+               QString::fromLatin1(Constants::TrackPeriod::Quarter)) {
+
+        // 四半期
+        const int quarter = getQuarter(broadcastDate);
+
+        if (quarter == 0) {
+            return 0;
+        }
+
+        periodStart = getQuarterStart(fiscalYear, quarter);
+
+    } else {
+        return 0;
+    }
+
+    if (!periodStart.isValid() ||
+        broadcastDate < periodStart) {
+        return 0;
+    }
+
+    // =========================
+    // 放送曜日確認
+    // =========================
+    const auto broadcastWeekday =
+        static_cast<Qt::DayOfWeek>(
+            broadcastDate.dayOfWeek());
+
+    if (!rule->weekdays.contains(broadcastWeekday)) {
+        return 0;
+    }
+
+    // =========================
+    // トラック番号算出
+    // =========================
+    int trackNumber = 0;
+
+    for (QDate date = periodStart;
+         date <= broadcastDate;
+         date = date.addDays(1)) {
+
+        const auto weekday =
+            static_cast<Qt::DayOfWeek>(
+                date.dayOfWeek());
+
+        if (rule->weekdays.contains(weekday)) {
+            ++trackNumber;
+        }
+    }
+
+    return trackNumber;
 }
