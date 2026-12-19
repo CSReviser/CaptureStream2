@@ -53,7 +53,7 @@ extern const char* const PROGRAM_ID_BASIC0;	// 小学生の基礎英語
 extern const char* const PROGRAM_ID_BASIC1;	// 基礎英語 【レベル１】
 extern const char* const PROGRAM_ID_BASIC2;	// 基礎英語 【レベル２】
 extern const char* const PROGRAM_ID_KAIWA;	// ラジオ英会話
-extern const char* const PROGRAM_ID_TIMETRIA;	// 英会話タイムトライアル
+extern const char* const PROGRAM_ID_TIMETRIAL;	// 英会話タイムトライアル
 extern const char* const PROGRAM_ID_ENJOY;	// エンジョイ・シンプル・イングリッシュ
 extern const char* const PROGRAM_ID_BUSINESS;	// ラジオビジネス英語
 extern const char* const PROGRAM_ID_GENDAI;	// ニュースで学ぶ「現代英語」

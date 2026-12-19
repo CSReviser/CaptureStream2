@@ -40,9 +40,7 @@ const QList<TrackRule> TRACK_RULES = {
         TrackPeriod::Annual,
         {
             Qt::Monday,
-            Qt::Tuesday,
             Qt::Wednesday,
-            Qt::Thursday,
             Qt::Friday
         }
     },
@@ -76,7 +74,96 @@ const QList<TrackRule> TRACK_RULES = {
             Qt::Friday
         }
     },
-    
+
+    // ------------------------------------
+    // ラジオ英会話
+    // ------------------------------------
+    {
+        PROGRAM_ID_KAIWA,
+        TrackPeriod::Annual,
+        {
+            Qt::Monday,
+            Qt::Tuesday,
+            Qt::Wednesday,
+            Qt::Thursday,
+            Qt::Friday
+        }
+    },
+
+    // ------------------------------------
+    // 英会話タイムトライアル
+    // ------------------------------------
+    {
+        PROGRAM_ID_TIMETRIAL,
+        TrackPeriod::Annual,
+        {
+            Qt::Monday,
+            Qt::Tuesday,
+            Qt::Wednesday,
+            Qt::Thursday,
+            Qt::Friday
+        }
+    },
+
+    // ------------------------------------
+    // エンジョイ・シンプル・イングリッシュ
+    // ------------------------------------
+    {
+        PROGRAM_ID_ENJOY,
+        TrackPeriod::HalfYear,
+        {
+            Qt::Monday,
+            Qt::Tuesday,
+            Qt::Wednesday,
+            Qt::Thursday,
+            Qt::Friday
+        }
+    },
+
+    // ------------------------------------
+    // ラジオビジネス英語
+    // ------------------------------------
+    {
+        PROGRAM_ID_BUSINESS,
+        TrackPeriod::HalfYear,
+        {
+            Qt::Monday,
+            Qt::Tuesday,
+            Qt::Wednesday,
+            Qt::Thursday,
+            Qt::Friday
+        }
+    },
+ 
+    // ------------------------------------
+    // ニュースで学ぶ「現代英語」
+    // ------------------------------------
+    {
+        PROGRAM_ID_GENDAI,
+        TrackPeriod::Annual,
+        {
+            Qt::Monday,
+            Qt::Tuesday,
+            Qt::Wednesday,
+            Qt::Thursday,
+            Qt::Friday
+        }
+    },
+  
+    // ------------------------------------
+    // まいにちフランス語
+    // ------------------------------------
+    {
+        PROGRAM_ID_FRENCH,
+        TrackPeriod::HalfYear,
+        {
+            Qt::Monday,
+            Qt::Tuesday,
+            Qt::Wednesday,
+            Qt::Thursday,
+            Qt::Friday
+        }
+    },
     
     // ------------------------------------
     // まいにちフランス語 入門編
@@ -86,8 +173,221 @@ const QList<TrackRule> TRACK_RULES = {
         TrackPeriod::HalfYear,
         {
             Qt::Monday,
+            Qt::Tuesday,
             Qt::Wednesday
+        }
+    },
+  
+    // ------------------------------------
+    // まいにちフランス語 応用編
+    // ------------------------------------
+    {
+        PROGRAM_ID_FRENCH_UP,
+        TrackPeriod::HalfYear,
+        {
+            Qt::Thursday,
+            Qt::Friday
+        }
+    },
+   
+    // ------------------------------------
+    // まいにちドイツ語
+    // ------------------------------------
+    {
+        PROGRAM_ID_GERMAN,
+        TrackPeriod::HalfYear,
+        {
+            Qt::Monday,
+            Qt::Tuesday,
             Qt::Wednesday,
+            Qt::Thursday,
+            Qt::Friday
+        }
+    },
+    
+    // ------------------------------------
+    // まいにちドイツ語 入門編
+    // ------------------------------------
+    {
+        PROGRAM_ID_GERMAN_LOW,
+        TrackPeriod::HalfYear,
+        {
+            Qt::Monday,
+            Qt::Tuesday,
+            Qt::Wednesday
+        }
+    },
+  
+    // ------------------------------------
+    // まいにちドイツ語 応用編
+    // ------------------------------------
+    {
+        PROGRAM_ID_GERMAN_UP,
+        TrackPeriod::Quarter,
+        {
+            Qt::Thursday,
+            Qt::Friday
+        }
+    },
+    
+    // ------------------------------------
+    // まいにちスペイン語
+    // ------------------------------------
+    {
+        PROGRAM_ID_SPANIS,
+        TrackPeriod::HalfYear,
+        {
+            Qt::Monday,
+            Qt::Tuesday,
+            Qt::Wednesday,
+            Qt::Thursday,
+            Qt::Friday
+        }
+    },
+    
+    // ------------------------------------
+    // まいにちスペイン語 入門編
+    // ------------------------------------
+    {
+        PROGRAM_ID_SPANIS_LOW,
+        TrackPeriod::HalfYear,
+        {
+            Qt::Monday,
+            Qt::Tuesday,
+            Qt::Wednesday
+        }
+    },
+  
+    // ------------------------------------
+    // まいにちスペイン語 応用編
+    // ------------------------------------
+    {
+        PROGRAM_ID_SPANIS_UP,
+        TrackPeriod::HalfYear,
+        {
+            Qt::Thursday,
+            Qt::Friday
+        }
+    },
+    
+    // ------------------------------------
+    // まいにちイタリア語
+    // ------------------------------------
+    {
+        PROGRAM_ID_ITALIAN,
+        TrackPeriod::Quarter,
+        {
+            Qt::Monday,
+            Qt::Tuesday,
+            Qt::Wednesday,
+            Qt::Thursday,
+            Qt::Friday
+        }
+    },
+    
+    // ------------------------------------
+    // まいにちイタリア語 入門編
+    // ------------------------------------
+    {
+        PROGRAM_ID_ITALIAN_LOW,
+        TrackPeriod::Quarter,
+        {
+            Qt::Monday,
+            Qt::Tuesday,
+            Qt::Wednesday
+        }
+    },
+  
+    // ------------------------------------
+    // まいにちイタリア語 応用編
+    // ------------------------------------
+    {
+        PROGRAM_ID_ITALIAN_UP,
+        TrackPeriod::Quarter,
+        {
+            Qt::Thursday,
+            Qt::Friday
+        }
+    },
+     
+    // ------------------------------------
+    // まいにちロシア語
+    // ------------------------------------
+    {
+        PROGRAM_ID_RUSSIAN,
+        TrackPeriod::HalfYear,
+        {
+            Qt::Monday,
+            Qt::Tuesday,
+            Qt::Wednesday,
+            Qt::Thursday,
+            Qt::Friday
+        }
+    },
+    
+    // ------------------------------------
+    // まいにちロシア語 入門編
+    // ------------------------------------
+    {
+        PROGRAM_ID_RUSSIAN_LOW,
+        TrackPeriod::HalfYear,
+        {
+            Qt::Monday,
+            Qt::Tuesday,
+            Qt::Wednesday
+        }
+    },
+  
+    // ------------------------------------
+    // まいにちロシア語 応用編
+    // ------------------------------------
+    {
+        PROGRAM_ID_RUSSIAN_UP,
+        TrackPeriod::HalfYear,
+        {
+            Qt::Thursday,
+            Qt::Friday
+        }
+    },
+     
+    // ------------------------------------
+    // まいにち中国語
+    // ------------------------------------
+    {
+        PROGRAM_ID_CHINESE,
+        TrackPeriod::HalfYear,
+        {
+            Qt::Monday,
+            Qt::Tuesday,
+            Qt::Wednesday,
+            Qt::Thursday,
+            Qt::Friday
+        }
+    },
+     
+    // ------------------------------------
+    // まいにちハングル講座
+    // ------------------------------------
+    {
+        PROGRAM_ID_HANGEUL,
+        TrackPeriod::HalfYear,
+        {
+            Qt::Monday,
+            Qt::Tuesday,
+            Qt::Wednesday,
+            Qt::Thursday,
+            Qt::Friday
+        }
+    },
+     
+    // ------------------------------------
+    // ポルトガル語
+    // ------------------------------------
+    {
+        PROGRAM_ID_PORTUGUESE,
+        TrackPeriod::HalfYear,
+        {
+            Qt::Sunday
         }
     },
 
