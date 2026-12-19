@@ -142,6 +142,7 @@ private:
 	static QHash<QProcess::ProcessError, QString>processError;
 	static QStringList one2two(const QStringList &hdateList);
 	static QStringList thisweekfile( QStringList fileList2, QStringList codeList );
+	static QString programIdxy( QString programId, QString koza );
 
 	static bool illegal( char c );
 	static QString normalizeExtension(const QString& ext);

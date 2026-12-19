@@ -416,6 +416,14 @@ QStringList RecordingCore::thisweekfile( QStringList fileList2, QStringList code
 	return result;
 }
 
+QString RecordingCore::programIdxy( QString programId, QString koza ) {
+	QString result = programId;
+	if ( koza.contains( "入門" ) ||  koza.contains( "初級" ) ) 
+		 result.replace( "_01" , "_x1" );
+	else if ( koza.contains( "中級" ) ||  koza.contains( "応用" ) ) 
+		 result.replace( "_01" , "_y1" );
+	return result;
+}
 //--------------------------------------------------------------------------------
 
 bool RecordingCore::illegal( char c ) {
@@ -534,6 +542,8 @@ bool RecordingCore::captureStream( QString kouza, QString hdate, QString file, Q
 	QString extension = runtime.audioExtension();
 
 	kouza.remove( QString::fromUtf8("中学生の"));
+	QString programId = programIdxy(  json_path, kouza );
+	
 	if ( this_week == "R" )
 		outputDir = outputDir + QString::fromUtf8( "[前週]" )+ "/" + kouza;
 	else
@@ -617,6 +627,7 @@ bool RecordingCore::captureStream( QString kouza, QString hdate, QString file, Q
 	      	req.thumbnail.enabled = runtime.flag( QString::fromUtf8( Constants::KEY_THUMBNAIL )) && runtime.audioExtension() != "aac";
 	      	req.thumbnail.imagePath	 = repo.thumbnail_map.value(key);
 	} 
+	const int trackNumber = NHKCalendar::getTrackNumber( programId, onair );
 	req.input.inputPath = filem3u8a;
 	req.outputPath = dstPath;
 	req.input.httpSeekable = true;
@@ -625,7 +636,7 @@ bool RecordingCore::captureStream( QString kouza, QString hdate, QString file, Q
 	req.meta.album = id3tag_album;
 	req.meta.date = QString::number(year);	
 	req.meta.genre = "Speech";
-	req.meta.track = "021";	// QString();
+	req.meta.track = Utility::formatTrackNumber(trackNumber);	// QString();
 	req.presetKey = runtime.audioExtension();
 	req.extension = normalizeExtension(req.presetKey);
 
@@ -655,6 +666,7 @@ bool RecordingCore::captureStream_json( QString kouza, QString hdate, QString fi
 	QString fileNameFormat = runtime.fileNameFormatAt(0);
 	QString outputDir = runtime.saveFolder();
 	QString extension = runtime.audioExtension();
+	QString programId = json_path;
 	QString Xml_koza = "";
 	Xml_koza = map.value( json_path );
 	bool ouyou_koza_separation_flag = Xml_koza.contains( "kouza3", Qt::CaseInsensitive) && (fileNameFormat.contains( "%s", Qt::CaseInsensitive) || fileNameFormat.contains( "%x", Qt::CaseInsensitive) ||  runtime.flag( QString::fromUtf8( Constants::KEY_KOZA_SEPARATION ))  ) ;
@@ -666,6 +678,7 @@ bool RecordingCore::captureStream_json( QString kouza, QString hdate, QString fi
 		        kouza += "【" + level + "】";
 		    else
 		        kouza += " " + level;
+		    programId = programIdxy( json_path, kouza );
 		}
 	}
 
@@ -759,6 +772,7 @@ bool RecordingCore::captureStream_json( QString kouza, QString hdate, QString fi
 	      	req.thumbnail.imagePath	 = repo.thumbnail_map.value(key);
 	} 
 
+	const int trackNumber = NHKCalendar::getTrackNumber(programId, onair);
 	req.input.inputPath = filem3u8aA;
 	req.outputPath = dstPathA.normalized(QString::NormalizationForm_C);
 	req.includeOutputPath = false;
@@ -768,7 +782,7 @@ bool RecordingCore::captureStream_json( QString kouza, QString hdate, QString fi
 	req.meta.album = id3tag_album;
 	req.meta.date = nendo;
 	req.meta.genre = "Speech";
-	req.meta.track = "021/999";	// QString();
+	req.meta.track =  Utility::formatTrackNumber(trackNumber);	// QString();
 	req.presetKey = runtime.audioExtension();
 	req.extension = normalizeExtension(req.presetKey);
 
