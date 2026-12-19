@@ -44,7 +44,7 @@ const ProgramDefinition FeatureSettings[] = {
       "checkBox_this_week" },
 
     { ProgramDefinition::Kind::Feature,
-      KEY_THUMBNAIL, false,
+      KEY_THUMBNAIL, true,
       nullptr, nullptr, false, false,
       nullptr, nullptr, false, false,
       "checkBox_thumbnail" },
@@ -84,7 +84,19 @@ const ProgramDefinition FeatureSettings[] = {
       nullptr, nullptr, false, false,
       nullptr, nullptr, false, false,
       "toolButton_detailed_message" },
-
+      
+    { ProgramDefinition::Kind::Feature,
+      KEY_TRACK_NUMBER, false,
+      nullptr, nullptr, false, false,
+      nullptr, nullptr, false, false,
+      "checkBox_track_number" },
+      
+    { ProgramDefinition::Kind::Feature,
+      KEY_TRACK_NUMBER2, false,
+      nullptr, nullptr, false, false,
+      nullptr, nullptr, false, false,
+      "checkBox_track_number2" },
+   
     { ProgramDefinition::Kind::Feature,
       KEY_AUTO_CORRECT_HDATE,  true,
       nullptr, nullptr, false, false,

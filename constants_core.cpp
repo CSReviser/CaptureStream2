@@ -80,6 +80,8 @@ namespace Constants {
     const char* const KEY_AUTO_CORRECT_HDATE  = "auto_correct_hdate";		// GUI: 日付自動補正
     const char* const KEY_AUTO_CORRECT_HDATE_OFF  = "auto_correct_off";		// CLI: 日付自動補正OFF
     const char* const KEY_AUTO_CORRECT_HDATE_ON	  = "auto_correct_on";		// CLI: 日付自動補正ON
+    const char* const KEY_TRACK_NUMBER	  = "track_number";		//
+    const char* const KEY_TRACK_NUMBER2	  = "track_number2";		//
     // ===== FILE NAME、TITLE　設定キー  =====
     const char* const KEY_CUSTOMIZED_TITLE1    = "customized_title1";
     const char* const KEY_CUSTOMIZED_TITLE2    = "customized_title2";

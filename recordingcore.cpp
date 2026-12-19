@@ -636,7 +636,10 @@ bool RecordingCore::captureStream( QString kouza, QString hdate, QString file, Q
 	req.meta.album = id3tag_album;
 	req.meta.date = QString::number(year);	
 	req.meta.genre = "Speech";
-	req.meta.track = Utility::formatTrackNumber(trackNumber);	// QString();
+	if (runtime.flag( QString::fromUtf8( Constants::KEY_TRACK_NUMBER2 )))
+		req.meta.track =  Utility::formatTrackNumber(trackNumber);	// QString();
+	else	
+		req.meta.track =  QString();
 	req.presetKey = runtime.audioExtension();
 	req.extension = normalizeExtension(req.presetKey);
 
@@ -782,7 +785,10 @@ bool RecordingCore::captureStream_json( QString kouza, QString hdate, QString fi
 	req.meta.album = id3tag_album;
 	req.meta.date = nendo;
 	req.meta.genre = "Speech";
-	req.meta.track =  Utility::formatTrackNumber(trackNumber);	// QString();
+	if (runtime.flag( QString::fromUtf8( Constants::KEY_TRACK_NUMBER )))
+		req.meta.track =  Utility::formatTrackNumber(trackNumber);	// QString();
+	else	
+		req.meta.track =  QString();
 	req.presetKey = runtime.audioExtension();
 	req.extension = normalizeExtension(req.presetKey);
 
