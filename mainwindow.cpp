@@ -38,6 +38,7 @@
 #include "networkclient.h"
 #include "programresolver.h"
 #include "appearancedialog.h"
+#include "quarterstartoverridedialog.h"
 
 #include <QRegularExpression>
 #include <QMessageBox>
@@ -216,13 +217,18 @@ QTimer::singleShot(
 	customizeMenu->addAction( action );
 	customizeMenu->addSeparator();
 
-
 	customizeMenu->addSeparator();
 	action = new QAction( QString::fromUtf8( "外観設定..." ), this );
 	connect( action, SIGNAL( triggered() ), this, SLOT( showAppearanceDialog() ) );
 	customizeMenu->addAction( action );
 	customizeMenu->addSeparator();
-		
+
+	customizeMenu->addSeparator();
+	action = new QAction( QString::fromUtf8( "トラック番号設定..." ), this );
+	connect( action, SIGNAL( triggered() ), this, SLOT( showQuarterStartOverrideDialog() ) );
+	customizeMenu->addAction( action );
+	customizeMenu->addSeparator();
+			
 	action = new QAction( QString::fromUtf8( "番組一覧表示..." ), this );
 	connect( action, SIGNAL( triggered() ), this, SLOT( programlist() ) );
 	customizeMenu->addAction( action );
@@ -1058,6 +1064,12 @@ void MainWindow::setApplicationIcon()
         setWindowIcon(icon);
         qApp->setWindowIcon(icon);
     }
+}
+
+void MainWindow::showQuarterStartOverrideDialog()
+{
+    QuarterStartOverrideDialog dialog(this);
+    dialog.exec();
 }
 
 void MainWindow::download() {	//「レコーディング」または「キャンセル」ボタンが押されると呼び出される

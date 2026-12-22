@@ -29,6 +29,8 @@
 #include <QVector>
 #include <QByteArray>
 #include <QStandardPaths>
+#include <array>
+#include <QDate>
 #include "constants.h"
 
 class Settings
@@ -123,6 +125,12 @@ public:
     static void setKozaSeparationFlag(bool flag);
     
     static bool deleteSettingsFile();
+    
+    // 年度別Q開始日補正
+    std::array<QDate, 4> quarterStartOverrides(int fiscalYear) const;
+
+    bool setQuarterStartOverrides( int fiscalYear, const std::array<QDate, 4>& dates);  
+    QMap<int, std::array<QDate, 4>> quarterStartOverrides() const;
     
 private:
     Settings();

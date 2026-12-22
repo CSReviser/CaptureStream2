@@ -97,7 +97,34 @@ public:
 // ========================================
     static int getTrackNumber(
         const QString& programId,
-        const QDate& broadcastDate);                         
+        const QDate& broadcastDate);  
+        
+     // 補正後の年度判定
+static int getFiscalYearWithOverride(
+    const QDate& date,
+    const QMap<int, std::array<QDate, 4>>& overrides);
+
+// 補正後の四半期開始日
+static QDate getQuarterStartWithOverride(
+    int fiscalYear,
+    int quarter,
+    const QMap<int, std::array<QDate, 4>>& overrides);
+
+// 補正後の四半期判定
+static int getQuarterWithOverride(
+    const QDate& date,
+    const QMap<int, std::array<QDate, 4>>& overrides);
+
+// 補正後の半期開始日
+static QDate getHalfYearStartWithOverride(
+    int fiscalYear,
+    int half,
+    const QMap<int, std::array<QDate, 4>>& overrides);
+
+static int getHalfYearWithOverride(
+    const QDate& date,
+    const QMap<int, std::array<QDate, 4>>& overrides);
+                           
 private:
     // ===== 内部 =====
 

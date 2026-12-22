@@ -487,3 +487,115 @@ int NHKCalendar::getTrackNumber(
 
     return trackNumber;
 }
+
+QDate NHKCalendar::getQuarterStartWithOverride(
+    int fiscalYear,
+    int quarter,
+    const QMap<int, std::array<QDate, 4>>& overrides)
+{
+    if (quarter < 1 || quarter > 4) {
+        return QDate();
+    }
+
+    const auto it = overrides.constFind(fiscalYear);
+
+    if (it != overrides.cend()) {
+        const QDate overrideDate = (*it)[quarter - 1];
+
+        if (overrideDate.isValid() &&
+            overrideDate.dayOfWeek() == Qt::Monday) {
+            return overrideDate;
+        }
+    }
+
+    return getQuarterStart(fiscalYear, quarter);
+}
+
+int NHKCalendar::getQuarterWithOverride(
+    const QDate& date,
+    const QMap<int, std::array<QDate, 4>>& overrides)
+{
+    if (!date.isValid()) {
+        return 0;
+    }
+
+    const int fiscalYear =
+        getFiscalYearWithOverride(date, overrides);
+
+    if (fiscalYear <= 0) {
+        return 0;
+    }
+
+    std::array<QDate, 4> starts;
+
+    for (int q = 1; q <= 4; ++q) {
+        starts[q - 1] =
+            getQuarterStartWithOverride(
+                fiscalYear, q, overrides);
+
+        if (!starts[q - 1].isValid()) {
+            return 0;
+        }
+    }
+
+    // 開始日の順序確認
+    for (int i = 1; i < 4; ++i) {
+        if (starts[i] <= starts[i - 1]) {
+            return 0;
+        }
+    }
+
+    // 四半期判定
+    for (int i = 3; i >= 0; --i) {
+        if (date >= starts[i]) {
+            return i + 1;
+        }
+    }
+
+    return 0;
+}
+
+QDate NHKCalendar::getHalfYearStartWithOverride(
+    int fiscalYear,
+    int half,
+    const QMap<int, std::array<QDate, 4>>& overrides)
+{
+    if (half == 1) {
+        return getQuarterStartWithOverride(
+            fiscalYear, 1, overrides);
+    }
+
+    if (half == 2) {
+        return getQuarterStartWithOverride(
+            fiscalYear, 3, overrides);
+    }
+
+    return QDate();
+}
+
+int NHKCalendar::getHalfYearWithOverride(
+    const QDate& date,
+    const QMap<int, std::array<QDate, 4>>& overrides)
+{
+    if (!date.isValid()) {
+        return 0;
+    }
+
+    const int fiscalYear =
+        getFiscalYearWithOverride(date, overrides);
+
+    if (fiscalYear <= 0) {
+        return 0;
+    }
+
+    const QDate halfYearStart =
+        getHalfYearStartWithOverride(
+            fiscalYear, 2, overrides);
+
+    if (!halfYearStart.isValid()) {
+        return 0;
+    }
+
+    return date < halfYearStart ? 1 : 2;
+}
+

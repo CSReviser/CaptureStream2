@@ -58,6 +58,18 @@ void RuntimeConfig::applySettings(const Settings& s)
         m_programs.append(e);
     }
 
+    // ===== English =====
+    for (int i = 0; i < Constants::EnglishCount; i++) {
+        const auto &p = Constants::EnglishPrograms[i];
+
+        english[i].checked = s.checked[QString::fromUtf8(p.keyChecked)];
+        if (p.hasId)
+        	english[i].id      = QString(s.ids[QString::fromUtf8(p.keyId)]);       // English は固定
+        if (p.hasLabel)	
+        	english[i].label   = QString(s.labels[QString::fromUtf8(p.keyLabel)]);    // English は固定
+    }
+
+
     // ===== Optional =====
     for (int i = 0; i < Constants::OptionalCount; ++i) {
         const auto& p = Constants::OptionalPrograms[i];
@@ -71,6 +83,17 @@ void RuntimeConfig::applySettings(const Settings& s)
         e.category = Category::Optional;
 
         m_programs.append(e);
+    }
+ 
+    // ===== Optional =====
+    for (int i = 0; i < Constants::OptionalCount; i++) {
+        const auto &p = Constants::OptionalPrograms[i];
+
+        optional[i].checked = s.checked[QString::fromUtf8(p.keyChecked)];
+        if (p.hasId)
+        	optional[i].id      = QString(s.ids[QString::fromUtf8(p.keyId)]);
+        if (p.hasLabel)	
+        	optional[i].label   = QString(s.labels[QString::fromUtf8(p.keyLabel)]);
     }
 
     // ===== Spec =====
@@ -88,6 +111,17 @@ void RuntimeConfig::applySettings(const Settings& s)
         m_programs.append(e);
     }
 
+    // ===== Spec =====
+    for (int i = 0; i < Constants::SpecCount; i++) {
+        const auto &p = Constants::SpecPrograms[i];
+
+        spec[i].checked = s.checked[QString::fromUtf8(p.keyChecked)];
+        if (p.hasId)
+        	spec[i].id      = QString(s.ids[QString::fromUtf8(p.keyId)]);
+        if (p.hasLabel)	
+        	spec[i].label   = QString(s.labels[QString::fromUtf8(p.keyLabel)]);
+    }
+    
     // ===== Feature flags =====
     for (int i = 0; i < Constants::getFeatureCount(); ++i) {
         const auto& f = Constants::FeatureSettings[i];
@@ -103,38 +137,10 @@ void RuntimeConfig::applySettings(const Settings& s)
         m_titleFormat[i]    = s.titleFormat[i];
         m_fileNameFormat[i] = s.fileNameFormat[i];
     }
-    // ===== English =====
-    for (int i = 0; i < Constants::EnglishCount; i++) {
-        const auto &p = Constants::EnglishPrograms[i];
 
-        english[i].checked = s.checked[QString::fromUtf8(p.keyChecked)];
-        if (p.hasId)
-        	english[i].id      = QString(s.ids[QString::fromUtf8(p.keyId)]);       // English は固定
-        if (p.hasLabel)	
-        	english[i].label   = QString(s.labels[QString::fromUtf8(p.keyLabel)]);    // English は固定
-    }
-
-    // ===== Optional =====
-    for (int i = 0; i < Constants::OptionalCount; i++) {
-        const auto &p = Constants::OptionalPrograms[i];
-
-        optional[i].checked = s.checked[QString::fromUtf8(p.keyChecked)];
-        if (p.hasId)
-        	optional[i].id      = QString(s.ids[QString::fromUtf8(p.keyId)]);
-        if (p.hasLabel)	
-        	optional[i].label   = QString(s.labels[QString::fromUtf8(p.keyLabel)]);
-    }
-
-    // ===== Spec =====
-    for (int i = 0; i < Constants::SpecCount; i++) {
-        const auto &p = Constants::SpecPrograms[i];
-
-        spec[i].checked = s.checked[QString::fromUtf8(p.keyChecked)];
-        if (p.hasId)
-        	spec[i].id      = QString(s.ids[QString::fromUtf8(p.keyId)]);
-        if (p.hasLabel)	
-        	spec[i].label   = QString(s.labels[QString::fromUtf8(p.keyLabel)]);
-    }
+    // ===== 四半期開始日補正 =====
+    m_quarterStartOverrides =
+        s.quarterStartOverrides();
 }
 
 void RuntimeConfig::applySettingsWithOverrideIds(const Settings& s, const QStringList& overrideIds)

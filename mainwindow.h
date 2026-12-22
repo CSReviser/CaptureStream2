@@ -105,6 +105,7 @@ private slots:
 	QString getPortableFolderDialog(QWidget *parent, const QString &title, const QString &initialDir);
 	QString getCompatibleFolderDialog(QWidget *parent, const QString &title, const QString &initialDir);
 	bool isValidExt(const QString& ext);
+	void showQuarterStartOverrideDialog();
 
 private:
 	QStringList getAttribute( QString url, QString attribute );

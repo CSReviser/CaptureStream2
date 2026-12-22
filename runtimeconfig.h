@@ -26,6 +26,8 @@
 #include <QString>
 #include <QVector>
 #include <QMap>
+#include <QDate>
+#include <array>
 #include "guistate.h"
 class Settings;
 class GuiState;
@@ -72,6 +74,14 @@ public:
     QVector<ProgramEntry> allPrograms() const;
     QVector<ProgramEntry> checkedPrograms() const;
     QVector<QString> checkedProgramIds() const;
+    
+    QMap<int, std::array<QDate, 4>> m_quarterStartOverrides;
+    
+    const QMap<int, std::array<QDate, 4>>&
+quarterStartOverrides() const
+{
+    return m_quarterStartOverrides;
+}
     
 // ===== 実行時に使う番組データ =====
 struct RuntimeProgram {

@@ -657,3 +657,131 @@ void Settings::setLatestVersion(const QString &version)
 
     ini.sync();
 }
+
+std::array<QDate, 4>
+Settings::quarterStartOverrides(int fiscalYear) const
+{
+    std::array<QDate, 4> dates{};
+
+    QSettings settings(m_iniFilePath, QSettings::IniFormat);
+
+    settings.beginGroup("QuarterStartOverrides");
+
+    for (int q = 1; q <= 4; ++q) {
+        const QString key =
+            QString("%1/Q%2").arg(fiscalYear).arg(q);
+
+        const QDate date = QDate::fromString(
+            settings.value(key).toString(),
+            Qt::ISODate);
+
+        if (date.isValid() &&
+            date.dayOfWeek() == Qt::Monday) {
+            dates[q - 1] = date;
+        }
+    }
+
+    settings.endGroup();
+
+    return dates;
+}
+
+bool Settings::setQuarterStartOverrides(
+    int fiscalYear,
+    const std::array<QDate, 4>& dates)
+{
+    if (fiscalYear <= 0) {
+        return false;
+    }
+
+    QSettings settings(m_iniFilePath, QSettings::IniFormat);
+
+    settings.beginGroup("QuarterStartOverrides");
+
+    for (int q = 1; q <= 4; ++q) {
+        const QDate& date = dates[q - 1];
+
+        const QString key =
+            QString("%1/Q%2").arg(fiscalYear).arg(q);
+
+        if (!date.isValid()) {
+            settings.remove(key);
+            continue;
+        }
+
+        if (date.dayOfWeek() != Qt::Monday) {
+            settings.endGroup();
+            return false;
+        }
+
+        settings.setValue(key, date.toString(Qt::ISODate));
+    }
+
+    settings.endGroup();
+
+    settings.sync();
+
+    return settings.status() == QSettings::NoError;
+}
+
+QMap<int, std::array<QDate, 4>>
+Settings::quarterStartOverrides() const
+{
+    QMap<int, std::array<QDate, 4>> result;
+
+    QSettings ini(m_iniFilePath, QSettings::IniFormat);
+
+    ini.beginGroup("QuarterStartOverrides");
+
+    const QStringList keys = ini.childKeys();
+
+    for (const QString& key : keys) {
+
+        // 例: 2026/Q1
+        const QStringList parts = key.split('/');
+
+        if (parts.size() != 2) {
+            continue;
+        }
+
+        bool ok = false;
+        const int fiscalYear = parts[0].toInt(&ok);
+
+        if (!ok || fiscalYear <= 0) {
+            continue;
+        }
+
+        const QString quarterText = parts[1];
+
+        if (quarterText.size() != 2 ||
+            quarterText[0] != QLatin1Char('Q')) {
+            continue;
+        }
+
+        const int quarter =
+            quarterText.mid(1).toInt(&ok);
+
+        if (!ok || quarter < 1 || quarter > 4) {
+            continue;
+        }
+
+        const QDate date = QDate::fromString(
+            ini.value(key).toString(),
+            Qt::ISODate);
+
+        if (!date.isValid() ||
+            date.dayOfWeek() != Qt::Monday) {
+            continue;
+        }
+
+        if (!result.contains(fiscalYear)) {
+            result.insert(fiscalYear, {});
+        }
+
+        result[fiscalYear][quarter - 1] = date;
+    }
+
+    ini.endGroup();
+
+    return result;
+}

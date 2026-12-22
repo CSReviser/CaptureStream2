@@ -57,6 +57,7 @@ qt_add_executable(${CMAKE_PROJECT_NAME} WIN32 MACOSX_BUNDLE ${app_icon_macos} ${
     appearancedialog.cpp appearancedialog.h appearancedialog.ui
     latestversionchecker.cpp latestversionchecker.h
     constants_trackrules.cpp constants_trackrules.h
+    quarterstartoverridedialog.cpp quarterstartoverridedialog.h quarterstartoverridedialog.ui
 )
 target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE
     QT_DISABLE_DEPRECATED_UP_TO=0x050F00
