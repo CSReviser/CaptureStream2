@@ -1,0 +1,35 @@
+## [語学講座CS2](https://csreviser.github.io/CaptureStream2/)  
+## CEFR(参考情報) 
+#### ［[ＴＯＰ](./)**｜**[目次](./#目次)**｜**[ドキュメント](./#ドキュメント-1)]
+
+ 
+<style>
+.tablelines table, .tablelines td, .tablelines th {
+        border: 1px solid black;
+        }
+</style>
+
+|CEFR|英検(目安W)|中高大（目安）|Great|備考|
+|:--------:|:--------:|:-------:|:-------:|:-------:|
+|**C2**|**ー**|**ー**|**ー**|**ー**|
+|**C1**|**１級**|**大学上級程度**|**Advanced**|**ー**|
+|**B2**|**準1級**|**大学中級程度**|**Upper-Intermediate**|**ー**|
+|**B1**|**2級**|**高校卒業程度**|**Intermediate**|**中級**|
+|**A2**|**準2級**|**高校中級程度**|**Elementary**|**初級**|
+|**A1**|**3級**|**中学卒業程度**|**Starter**|**入門**|
+{: .tablelines}
+
+
+***
+
+
+
+***
+
+
+
+#### ［[ＴＯＰ](./)**｜**[目次](./#目次)**｜**[ドキュメント](./#ドキュメント-1)]
+
+*** 
+ <link rel="shortcut icon" type="image/x-icon" href="https://avatars.githubusercontent.com/u/46049273?v=4">
+ <meta name="twitter:image:src" content="https://avatars.githubusercontent.com/u/46049273?v=4">
