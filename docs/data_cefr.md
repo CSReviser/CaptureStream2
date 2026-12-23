@@ -21,6 +21,8 @@
 
 
 * **[令和７年度「英語教育実施状況調査」（概要）](https://www.mext.go.jp/content/20260618-mxt-kyouiku01-000050518_1.pdf)**
+<img width="667" height="466" alt="スクリーンショット 2026-12-23 10 32 50" src="https://github.com/user-attachments/assets/464d7587-8347-401c-b73c-7a1daa1922d8" />
+
 
 ***
 
