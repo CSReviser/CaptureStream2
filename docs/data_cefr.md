@@ -20,6 +20,8 @@
 {: .tablelines}
 
 
+* **[令和７年度「英語教育実施状況調査」（概要）](https://www.mext.go.jp/content/20260618-mxt-kyouiku01-000050518_1.pdf)**
+
 ***
 
 
