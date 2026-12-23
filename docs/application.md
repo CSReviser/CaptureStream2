@@ -32,7 +32,7 @@
      </a>
 
 
-* #### [RadiKeep(OS:Android、iOS)](https://radikeep.com)         
+* #### [RadiKeep(OS:Android、iOS)](https://radikeep.com) [(OS:Windows、macOS)](https://radikeep.123net.jp/)            
      <a href="https://play.google.com/store/apps/details?id=jp.radikeep.radikeep">
              <img src="https://play.google.com/intl/en_us/badges/static/images/badges/ja_badge_web_generic.png" alt="Google Playで手に入れよう" style="width: 100px; height: auto;">
      </a>
