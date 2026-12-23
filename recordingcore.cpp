@@ -627,7 +627,8 @@ bool RecordingCore::captureStream( QString kouza, QString hdate, QString file, Q
 	      	req.thumbnail.enabled = runtime.flag( QString::fromUtf8( Constants::KEY_THUMBNAIL )) && runtime.audioExtension() != "aac";
 	      	req.thumbnail.imagePath	 = repo.thumbnail_map.value(key);
 	} 
-	const int trackNumber = NHKCalendar::getTrackNumber( programId, onair );
+	const int trackNumber = NHKCalendar::getTrackNumber( programId, onair,
+        							runtime.quarterStartOverrides() );
 	req.input.inputPath = filem3u8a;
 	req.outputPath = dstPath;
 	req.input.httpSeekable = true;
@@ -775,7 +776,8 @@ bool RecordingCore::captureStream_json( QString kouza, QString hdate, QString fi
 	      	req.thumbnail.imagePath	 = repo.thumbnail_map.value(key);
 	} 
 
-	const int trackNumber = NHKCalendar::getTrackNumber(programId, onair);
+	const int trackNumber = NHKCalendar::getTrackNumber(programId, onair,
+        							runtime.quarterStartOverrides() );
 	req.input.inputPath = filem3u8aA;
 	req.outputPath = dstPathA.normalized(QString::NormalizationForm_C);
 	req.includeOutputPath = false;

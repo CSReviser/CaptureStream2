@@ -95,9 +95,18 @@ public:
 // ========================================
 // 放送日 → トラック番号
 // ========================================
-    static int getTrackNumber(
+/*    static int getTrackNumber(
         const QString& programId,
         const QDate& broadcastDate);  
+*/        
+// ========================================
+// 放送日 → トラック番号
+// ========================================
+static int getTrackNumber(
+    const QString& programId,
+    const QDate& broadcastDate,
+    const QMap<int, std::array<QDate, 4>>& overrides);
+   
         
      // 補正後の年度判定
 static int getFiscalYearWithOverride(

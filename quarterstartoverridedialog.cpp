@@ -60,6 +60,17 @@ QuarterStartOverrideDialog::QuarterStartOverrideDialog(
 
     // 初期年度を表示
     onFiscalYearChanged(ui->comboFiscalYear->currentIndex());
+ 
+    // ===== フラグ復元 =====
+    ui->checkBox->setChecked(settings.checked[Constants::KEY_TRACK_NUMBER]);
+    ui->checkBox_2->setChecked(settings.checked[Constants::KEY_TRACK_NUMBER2]);
+    
+}
+
+void ScrambleDialog::applyFlags()
+{
+    settings.checked[Constants::KEY_TRACK_NUMBER] = ui->checkBox->isChecked();
+    settings.checked[Constants::KEY_TRACK_NUMBER2] = ui->checkBox_2->isChecked();
 }
 
 QuarterStartOverrideDialog::~QuarterStartOverrideDialog()

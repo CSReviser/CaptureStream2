@@ -378,7 +378,7 @@ QString NHKCalendar::updateHdateFromCidForEarlyBroadcast(const QString& original
     result.replace(re, newDatePart);
     return result;
 }
-
+/*
 // ========================================
 // 放送日 → トラック番号
 // ========================================
@@ -487,6 +487,132 @@ int NHKCalendar::getTrackNumber(
 
     return trackNumber;
 }
+*/
+// ========================================
+// 放送日 → トラック番号（補正対応）
+// ========================================
+int NHKCalendar::getTrackNumber(
+    const QString& programId,
+    const QDate& broadcastDate,
+    const QMap<int, std::array<QDate, 4>>& overrides)
+{
+    if (programId.isEmpty() ||
+        !broadcastDate.isValid()) {
+        return 0;
+    }
+
+    // =========================
+    // 番組ルール検索
+    // =========================
+    const Constants::TrackRule* rule = nullptr;
+
+    for (const auto& r : Constants::TRACK_RULES) {
+        if (r.programId == programId) {
+            rule = &r;
+            break;
+        }
+    }
+
+    if (!rule || rule->weekdays.isEmpty()) {
+        return 0;
+    }
+
+    // =========================
+    // 補正後の年度取得
+    // =========================
+    const int fiscalYear =
+        getFiscalYearWithOverride(broadcastDate, overrides);
+
+    if (fiscalYear <= 0) {
+        return 0;
+    }
+
+    // =========================
+    // 期間開始日取得
+    // =========================
+    QDate periodStart;
+
+    if (rule->pgcode ==
+        QString::fromLatin1(Constants::TrackPeriod::Annual)) {
+
+        // 年度：補正後Q1開始日
+        periodStart =
+            getQuarterStartWithOverride(
+                fiscalYear, 1, overrides);
+
+    } else if (rule->pgcode ==
+               QString::fromLatin1(Constants::TrackPeriod::HalfYear)) {
+
+        // 半期：補正後の前期・後期を判定
+        const int half =
+            getHalfYearWithOverride(broadcastDate, overrides);
+
+        if (half == 0) {
+            return 0;
+        }
+
+        periodStart =
+            getHalfYearStartWithOverride(
+                fiscalYear, half, overrides);
+
+    } else if (rule->pgcode ==
+               QString::fromLatin1(Constants::TrackPeriod::Quarter)) {
+
+        // 四半期：補正後のQ1～Q4を判定
+        const int quarter =
+            getQuarterWithOverride(broadcastDate, overrides);
+
+        if (quarter == 0) {
+            return 0;
+        }
+
+        periodStart =
+            getQuarterStartWithOverride(
+                fiscalYear, quarter, overrides);
+
+    } else {
+        return 0;
+    }
+
+    // =========================
+    // 期間開始日確認
+    // =========================
+    if (!periodStart.isValid() ||
+        broadcastDate < periodStart) {
+        return 0;
+    }
+
+    // =========================
+    // 放送曜日確認
+    // =========================
+    const auto broadcastWeekday =
+        static_cast<Qt::DayOfWeek>(
+            broadcastDate.dayOfWeek());
+
+    if (!rule->weekdays.contains(broadcastWeekday)) {
+        return 0;
+    }
+
+    // =========================
+    // トラック番号算出
+    // =========================
+    int trackNumber = 0;
+
+    for (QDate date = periodStart;
+         date <= broadcastDate;
+         date = date.addDays(1)) {
+
+        const auto weekday =
+            static_cast<Qt::DayOfWeek>(
+                date.dayOfWeek());
+
+        if (rule->weekdays.contains(weekday)) {
+            ++trackNumber;
+        }
+    }
+
+    return trackNumber;
+}
 
 QDate NHKCalendar::getQuarterStartWithOverride(
     int fiscalYear,
@@ -509,6 +635,43 @@ QDate NHKCalendar::getQuarterStartWithOverride(
     }
 
     return getQuarterStart(fiscalYear, quarter);
+}
+
+int NHKCalendar::getFiscalYearWithOverride(
+    const QDate& date,
+    const QMap<int, std::array<QDate, 4>>& overrides)
+{
+    if (!date.isValid()) {
+        return 0;
+    }
+
+    // 通常の年度を基準に、前後の年度を調べる
+    const int baseYear = getFiscalYear(date);
+
+    for (int year = baseYear - 2;
+         year <= baseYear + 2;
+         ++year) {
+
+        const QDate currentStart =
+            getQuarterStartWithOverride(
+                year, 1, overrides);
+
+        const QDate nextStart =
+            getQuarterStartWithOverride(
+                year + 1, 1, overrides);
+
+        if (!currentStart.isValid() ||
+            !nextStart.isValid()) {
+            continue;
+        }
+
+        if (date >= currentStart &&
+            date < nextStart) {
+            return year;
+        }
+    }
+
+    return 0;
 }
 
 int NHKCalendar::getQuarterWithOverride(

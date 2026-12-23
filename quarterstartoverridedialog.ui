@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>494</width>
-    <height>398</height>
+    <height>455</height>
    </rect>
   </property>
   <property name="minimumSize">
@@ -17,7 +17,7 @@
    </size>
   </property>
   <property name="windowTitle">
-   <string>年度別Q開始日補正設定</string>
+   <string>トラック番号設定（年度別Q開始日補正設定）</string>
   </property>
   <property name="modal">
    <bool>true</bool>
@@ -127,7 +127,7 @@
       <item row="1" column="0">
        <widget class="QLabel" name="labelQ1">
         <property name="text">
-         <string>Q1</string>
+         <string>Q1 (年度開始日)</string>
         </property>
         <property name="alignment">
          <set>Qt::AlignCenter</set>
@@ -181,7 +181,7 @@
       <item row="3" column="0">
        <widget class="QLabel" name="labelQ3">
         <property name="text">
-         <string>Q3</string>
+         <string>Q3 (後期開始日)</string>
         </property>
         <property name="alignment">
          <set>Qt::AlignCenter</set>
@@ -237,14 +237,32 @@
    </item>
    <item>
     <widget class="QLabel" name="labelNote">
-     <property name="styleSheet">
-      <string notr="true">color: palette(mid);</string>
-     </property>
      <property name="text">
       <string>※ 補正開始日は月曜日に限られます。通常計算日を使用する場合は「補正なし」を選択してください。</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QCheckBox" name="checkBox">
+     <property name="text">
+      <string>聞き逃し配信トラック番号付与有効</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QCheckBox" name="checkBox_3">
+     <property name="text">
+      <string>トラック番号にtitleのLessen番号を使う</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QCheckBox" name="checkBox_2">
+     <property name="text">
+      <string>［前週］トラック番号付与有効</string>
      </property>
     </widget>
    </item>
