@@ -2,6 +2,7 @@
 ## CEFR(参考情報) 
 #### ［[ＴＯＰ](./)**｜**[目次](./#目次)**｜**[ドキュメント](./#ドキュメント-1)]
 
+* **NHKラジオ英語講座はCEFRでレベル設定がされています。**
  
 <style>
 .tablelines table, .tablelines td, .tablelines th {
