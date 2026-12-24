@@ -6,7 +6,7 @@
 
 * **[CEFR(参考情報)](./data_cefr)** 
 
-* **WPM(読み上げ速度)** 
+* **[WPM(読み上げ速度)](./data_wpm)** 
   * **[基礎英語 レベル１（WPM）](./data_basic1)**
   * **[ラジオ英会話（WPM）](./data_kaiwa)**
 
