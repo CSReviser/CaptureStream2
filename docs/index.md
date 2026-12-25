@@ -144,6 +144,14 @@
 * **macOS版：別設定を複数持てるようにする変更**
 * **macOS版：アイコン変更する機能追加**
 * **外観設定機能追加**
+
+### 2027年度版リリース時適用予定：
+  * **[前週］機能削除**
+
+### 2027年度語学講座関連情報：
+* **[NHK ONE for School全面リニューアル](https://edu.web.nhk/school/info/14908.html)**
+* **[「NHKゴガク 語学講座アプリ」サービス終了](https://www.nhk.jp/g/gogaku/blog/1sxdndpprml)**
+* **[「NHKゴガク 語学講座アプリ」から「NHK ONE らじる★らじる」への移行をお願いいたします](https://www.nhk.jp/g/gogaku/blog/kyfxn4qe4f_p/)**
     
 ### 2026年12月30日：
 * **[深く知りたい!英語でニュースを読み解くと](https://www.nhk.jp/p/rs/5LVVPXXKVK/)**
@@ -164,7 +172,7 @@
 * **[NHK ONE for School全面リニューアル](https://edu.web.nhk/school/info/14908.html)**
 
 ### 2026年04月01日：
-* **[「NHKゴガク 語学講座アプリ」サービス終了](https://www.lib-minato.jp/index.html)**
+* **[「NHKゴガク 語学講座アプリ」サービス終了](hhttps://www.nhk.jp/g/gogaku/blog/1sxdndppr/)**
 
 ### 2027年04月上旬：
 * **2027年度版リリース**
@@ -186,7 +194,6 @@
   * **qmake/proファイル終了**
   * **開発環境Mac試行**
   * **ffmpeg同梱中止検討**
-  * **[前週］機能削除**
   * **GitHub actionsでのテスト環境構築**
   * **バイナリ作成終了**
 * **macOS関係**
