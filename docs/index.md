@@ -163,6 +163,9 @@
 ### 2027年03月末〜04月頭頃：
 * **[NHK ONE for School全面リニューアル](https://edu.web.nhk/school/info/14908.html)**
 
+### 2026年04月01日：
+* **[「NHKゴガク 語学講座アプリ」サービス終了](https://www.lib-minato.jp/index.html)**
+
 ### 2027年04月上旬：
 * **2027年度版リリース**
 * **macOS27正式対応**
