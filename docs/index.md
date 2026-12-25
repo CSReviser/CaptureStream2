@@ -173,6 +173,8 @@
 
 ### 2026年04月01日：
 * **[「NHKゴガク 語学講座アプリ」サービス終了](hhttps://www.nhk.jp/g/gogaku/blog/1sxdndppr/)**
+* **[「NHKゴガク 語学講座アプリ」から「NHK ONE らじる★らじる」への移行をお願いいたします](https://www.nhk.jp/g/gogaku/blog/kyfxn4qe4f_p/)**
+
 
 ### 2027年04月上旬：
 * **2027年度版リリース**
