@@ -75,24 +75,6 @@
            
    
 ***    
-### [《NHKゴガク　公式アプリ》](https://www2.nhk.or.jp/gogaku/app/)         
-* #### [OS:Android](https://play.google.com/store/apps/details?id=jp.or.nhk.gogaku)                       
-     <a href="https://play.google.com/store/apps/details?id=jp.or.nhk.gogaku">
-             <img src="https://play.google.com/intl/en_us/badges/static/images/badges/ja_badge_web_generic.png" alt="Google Playで手に入れよう" style="width: 100px; height: auto;">
-     </a>
-* #### [OS:iOS](https://apps.apple.com/jp/app/id1039263781)
-     <a href="https://apps.apple.com/jp/app/id1039263781?itsct=apps_box_link&itscg=30200">
-          <img src="./Download_on_the_App_Store_Badge_JP_RGB_blk_100317.svg" alt="Download on the App Store" width="100">
-     </a>
-
-* #### QRコード     
-     <a>
-          <img src="https://g-img.nhk.jp/assets/dfd470c2eaaf4f90a547bdabbb16d678/2327720bde634b8c898ead133eaa9012/intro_st_05.png?w=1280" width="500">
-     </a>
-##### 	※ 放送翌週月曜日から１週間ストリーミング配信
-##### 	※ 録音はできません。          
-
-
 ### [《らじる★らじる公式アプリ》](https://www.nhk.or.jp/radio/info/app.html)         
 * #### [OS:Android](https://play.google.com/store/apps/details?id=jp.nhk.netradio)                       
      <a href="https://play.google.com/store/apps/details?id=jp.nhk.netradio">
