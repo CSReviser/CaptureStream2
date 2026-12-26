@@ -133,13 +133,13 @@ public:
     bool setQuarterStartOverrides( int fiscalYear, const std::array<QDate, 4>& dates);  
     QMap<int, std::array<QDate, 4>> quarterStartOverrides() const;
  
-    // 録音対象期間
-    RecordingPeriod recordingPeriod =
-        RecordingPeriodConfig::DEFAULT_PERIOD;
+      // 録音対象期間の設定
+    RecordingPeriod getRecordingPeriod() const;
+    void setRecordingPeriod(RecordingPeriod period);
 
-    // 直近の録音回数
-    int recordingCount =
-        RecordingPeriodConfig::DEFAULT_COUNT;
+    // 直近の録音回数の設定
+    int getRecordingCount() const;
+    void setRecordingCount(int count);
     
 private:
     Settings();
@@ -166,6 +166,16 @@ private:
     void saveProgramDefinition(const Constants::ProgramDefinition &p, QSettings &ini);
     
    void cleanupQuarterStartOverrides();
+   
+   
+    // 録音対象期間
+    RecordingPeriod recordingPeriod =
+        RecordingPeriodConfig::DEFAULT_PERIOD;
+
+    // 直近の録音回数
+    int recordingCount =
+        RecordingPeriodConfig::DEFAULT_COUNT;
+
 };
 
 

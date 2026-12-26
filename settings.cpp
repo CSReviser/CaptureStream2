@@ -167,31 +167,35 @@ void Settings::load()
         Constants::DEFAULT_Appearance.useExternalIcons
     ).toBool();
 
-// 録音対象期間
-int period = settings.value(
-    Constants::KEY_RECORDING_PERIOD,
-    static_cast<int>(RecordingPeriodConfig::DEFAULT_PERIOD)
-).toInt();
+    ini.endGroup();
+    
+    // ===== Recording =====
+    ini.beginGroup("Recording");
 
-if (period < static_cast<int>(RecordingPeriod::LatestCount) ||
-    period > static_cast<int>(RecordingPeriod::All)) {
-    period = static_cast<int>(RecordingPeriodConfig::DEFAULT_PERIOD);
-}
+    // 録音対象期間
+    int period = ini.value(
+        Constants::KEY_RECORDING_PERIOD,
+        static_cast<int>(RecordingPeriodConfig::DEFAULT_PERIOD)
+    ).toInt();
 
-recordingPeriod = static_cast<RecordingPeriod>(period);
+    if (period < static_cast<int>(RecordingPeriod::LatestCount) ||
+        period > static_cast<int>(RecordingPeriod::All)) {
+        period = static_cast<int>(RecordingPeriodConfig::DEFAULT_PERIOD);
+    }
 
-// 直近の録音回数
-recordingCount = settings.value(
-    Constants::KEY_RECORDING_COUNT,
-    RecordingPeriodConfig::DEFAULT_COUNT
-).toInt();
+    recordingPeriod = static_cast<RecordingPeriod>(period);
 
-recordingCount = qBound(
-    RecordingPeriodConfig::MIN_COUNT,
-    recordingCount,
-    RecordingPeriodConfig::MAX_COUNT
-);
+    // 直近の録音回数
+    recordingCount = ini.value(
+        Constants::KEY_RECORDING_COUNT,
+        RecordingPeriodConfig::DEFAULT_COUNT
+    ).toInt();
 
+    recordingCount = qBound(
+        RecordingPeriodConfig::MIN_COUNT,
+        recordingCount,
+        RecordingPeriodConfig::MAX_COUNT
+    );
 
     ini.endGroup();
 
@@ -289,18 +293,22 @@ void Settings::save()
         ini.setValue(f.key, fileNameFormat[i]);
     }
     
-// 録音対象期間
-settings.setValue(
-    Constants::KEY_RECORDING_PERIOD,
-    static_cast<int>(recordingPeriod)
-);
-
-// 直近の録音回数
-settings.setValue(
-    Constants::KEY_RECORDING_COUNT,
-    recordingCount
-);
     ini.endGroup();
+    
+     // ===== Recording =====
+    ini.beginGroup("Recording");
+
+    ini.setValue(
+        Constants::KEY_RECORDING_PERIOD,
+        static_cast<int>(recordingPeriod)
+    );
+
+    ini.setValue(
+        Constants::KEY_RECORDING_COUNT,
+        recordingCount
+    );
+
+    ini.endGroup();   
     
     // ===== Appearance =====
     ini.beginGroup(Constants::SETTING_GROUP_Appearance);
