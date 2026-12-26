@@ -870,3 +870,34 @@ void Settings::cleanupQuarterStartOverrides()
     settings.sync();
 }
 
+// =====================================================
+// 録音対象期間
+// =====================================================
+
+RecordingPeriod Settings::getRecordingPeriod() const
+{
+    return recordingPeriod;
+}
+
+void Settings::setRecordingPeriod(RecordingPeriod period)
+{
+    recordingPeriod = period;
+}
+
+// =====================================================
+// 直近の録音回数
+// =====================================================
+
+int Settings::getRecordingCount() const
+{
+    return recordingCount;
+}
+
+void Settings::setRecordingCount(int count)
+{
+    recordingCount = qBound(
+        RecordingPeriodConfig::MIN_COUNT,
+        count,
+        RecordingPeriodConfig::MAX_COUNT
+    );
+}

@@ -57,6 +57,10 @@ public:
     QString fileNameFormatAt(int index) const;
 
     QVector<QString> cliProgramIds() const;
+    
+    // 録音対象期間
+    RecordingPeriod recordingPeriod() const;
+    int recordingCount() const;
 
     // ====== Program ======
     enum class Category {
@@ -94,6 +98,7 @@ struct RuntimeProgram {
     QVector<RuntimeProgram> optional;
     QVector<RuntimeProgram> spec;
     std::vector<bool> checkBox;
+    
 private:
     // ====== 確定済みスナップショット ======
     QString m_saveFolder;
@@ -108,12 +113,13 @@ private:
     QVector<QString> m_cliProgramIds;
     
     // 録音対象期間
-    RecordingPeriod recordingPeriod =
+    RecordingPeriod m_recordingPeriod =
         RecordingPeriodConfig::DEFAULT_PERIOD;
 
     // 直近の録音回数
-    int recordingCount =
+    int m_recordingCount =
         RecordingPeriodConfig::DEFAULT_COUNT;
+        
 };
 
 
