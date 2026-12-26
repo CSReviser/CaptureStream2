@@ -29,6 +29,7 @@
 #include <QDate>
 #include <array>
 #include "guistate.h"
+#include "recordingperiod.h"
 class Settings;
 class GuiState;
 class CliOptions;
@@ -105,6 +106,14 @@ private:
     QMap<QString, bool> m_flags;
     QVector<ProgramEntry> m_programs;
     QVector<QString> m_cliProgramIds;
+    
+    // 録音対象期間
+    RecordingPeriod recordingPeriod =
+        RecordingPeriodConfig::DEFAULT_PERIOD;
+
+    // 直近の録音回数
+    int recordingCount =
+        RecordingPeriodConfig::DEFAULT_COUNT;
 };
 
 
