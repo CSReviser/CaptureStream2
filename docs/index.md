@@ -1,6 +1,8 @@
 ## 語学講座CS2    
 ## [NHKゴガク](https://www.nhk.jp/g/gogaku/) 　
-
+* **[「NHKゴガク 語学講座アプリ」サービス終了](https://www.nhk.jp/g/gogaku/blog/1sxdndpprml)**
+* **[「NHKゴガク 語学講座アプリ」から「NHK ONE らじる★らじる」への移行をお願いいたします](https://www.nhk.jp/g/gogaku/blog/kyfxn4qe4f_p/)**
+* **[【NHK語学】【動画で解説】「らじる★らじる」をぜひお使いください！](https://www.nhk.jp/g/gogaku/blog/8pkkz1xbx0d/)**
 ## [ブログ (お知らせ、他)](https://csreviser.github.io/CS2-blog/)  [［X：旧twitter］](https://twitter.com/CSReviser) 
 ## [［類似アプリ］](./application)                                
 
