@@ -89,6 +89,9 @@ namespace Constants {
     const char* const KEY_CUSTOMIZED_FILENAME1 = "customized_file_name1";
     const char* const KEY_CUSTOMIZED_FILENAME2 = "customized_file_name2";
     
+    const char* const KEY_RECORDING_PERIOD = "RecordingPeriod";
+    const char* const KEY_RECORDING_COUNT = "RecordingCount";
+    
     // ===== テーマ識別子 =====
     const char* const THEME_Original = "original";
     const char* const THEME_Blue     = "blue";
