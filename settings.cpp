@@ -167,10 +167,37 @@ void Settings::load()
         Constants::DEFAULT_Appearance.useExternalIcons
     ).toBool();
 
+// 録音対象期間
+int period = settings.value(
+    Constants::KEY_RECORDING_PERIOD,
+    static_cast<int>(RecordingPeriodConfig::DEFAULT_PERIOD)
+).toInt();
+
+if (period < static_cast<int>(RecordingPeriod::LatestCount) ||
+    period > static_cast<int>(RecordingPeriod::All)) {
+    period = static_cast<int>(RecordingPeriodConfig::DEFAULT_PERIOD);
+}
+
+recordingPeriod = static_cast<RecordingPeriod>(period);
+
+// 直近の録音回数
+recordingCount = settings.value(
+    Constants::KEY_RECORDING_COUNT,
+    RecordingPeriodConfig::DEFAULT_COUNT
+).toInt();
+
+recordingCount = qBound(
+    RecordingPeriodConfig::MIN_COUNT,
+    recordingCount,
+    RecordingPeriodConfig::MAX_COUNT
+);
+
+
     ini.endGroup();
 
     // ===== Latest Version =====    
     m_latestVersion = ini.value(Constants::KEY_LATEST_VERSION).toString();
+
 }
 
 void Settings::save()
@@ -261,6 +288,18 @@ void Settings::save()
         const auto &f = Constants::FILENAME_ITEMS[i];
         ini.setValue(f.key, fileNameFormat[i]);
     }
+    
+// 録音対象期間
+settings.setValue(
+    Constants::KEY_RECORDING_PERIOD,
+    static_cast<int>(recordingPeriod)
+);
+
+// 直近の録音回数
+settings.setValue(
+    Constants::KEY_RECORDING_COUNT,
+    recordingCount
+);
     ini.endGroup();
     
     // ===== Appearance =====

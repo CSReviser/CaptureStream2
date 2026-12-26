@@ -32,6 +32,7 @@
 #include <array>
 #include <QDate>
 #include "constants.h"
+#include "recordingperiod.h"
 
 class Settings
 {
@@ -131,6 +132,14 @@ public:
 
     bool setQuarterStartOverrides( int fiscalYear, const std::array<QDate, 4>& dates);  
     QMap<int, std::array<QDate, 4>> quarterStartOverrides() const;
+ 
+    // 録音対象期間
+    RecordingPeriod recordingPeriod =
+        RecordingPeriodConfig::DEFAULT_PERIOD;
+
+    // 直近の録音回数
+    int recordingCount =
+        RecordingPeriodConfig::DEFAULT_COUNT;
     
 private:
     Settings();
