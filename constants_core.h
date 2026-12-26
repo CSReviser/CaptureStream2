@@ -82,6 +82,11 @@ namespace Constants {
     extern const char* const KEY_AUTO_CORRECT_HDATE_ON;
     extern const char* const KEY_TRACK_NUMBER;		//
     extern const char* const KEY_TRACK_NUMBER2;		//
+    extern const char* const KEY_TRACK_NUMBER_FROM_TITLE;
+    
+    extern const char* const KEY_RECORDING_PERIOD;
+    extern const char* const KEY_RECORDING_COUNT;
+    
     
     // ===== FILE NAME、TITLE 設定キー =====
     extern const char* const KEY_CUSTOMIZED_TITLE1;

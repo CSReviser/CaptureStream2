@@ -393,4 +393,11 @@ const QList<TrackRule> TRACK_RULES = {
 
 };
 
+// タイトルからレッスン番号を抽出する対象番組ID
+const QStringList TRACK_NUMBER_FROM_TITLE_PROGRAM_IDS = {
+    // 例
+    PROGRAM_ID_BASIC1,
+    PROGRAM_ID_BASIC2,
+};
+
 } // namespace Constants

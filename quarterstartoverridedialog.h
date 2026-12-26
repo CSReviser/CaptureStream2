@@ -77,6 +77,8 @@ private:
 
     // 入力検証
     bool validateSettings() const;
+    
+    void applyFlags();
 
 private:
     Ui::QuarterStartOverrideDialog *ui = nullptr;

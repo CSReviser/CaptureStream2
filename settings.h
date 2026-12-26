@@ -155,6 +155,8 @@ private:
     // 内部ヘルパー
     void loadProgramDefinition(const Constants::ProgramDefinition &p, QSettings &ini);
     void saveProgramDefinition(const Constants::ProgramDefinition &p, QSettings &ini);
+    
+   void cleanupQuarterStartOverrides();
 };
 
 

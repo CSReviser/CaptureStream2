@@ -762,3 +762,65 @@ int NHKCalendar::getHalfYearWithOverride(
     return date < halfYearStart ? 1 : 2;
 }
 
+int NHKCalendar::getTrackNumberFromTitle(
+    const QString& programId,
+    const QString& title)
+{
+    // 対象番組か確認
+    if (!Constants::TRACK_NUMBER_FROM_TITLE_PROGRAM_IDS
+             .contains(programId)) {
+        return 0;
+    }
+
+    // 半角・全角括弧内の数字を抽出
+    static const QRegularExpression re(
+        QStringLiteral(
+            R"([\(（][\s\x{3000}]*([\-－−―‐‑]?[0-9０-９]+)[\s\x{3000}]*[\)）])"
+        )
+    );
+
+    QRegularExpressionMatchIterator it = re.globalMatch(title);
+
+    QRegularExpressionMatch lastMatch;
+
+    while (it.hasNext()) {
+        lastMatch = it.next();
+    }
+
+    if (!lastMatch.hasMatch()) {
+        return 0;
+    }
+
+    // 全角数字・マイナス符号を正規化
+    QString normalized;
+
+    const QString raw = lastMatch.captured(1);
+    normalized.reserve(raw.size());
+
+    for (const QChar ch : raw) {
+        const ushort code = ch.unicode();
+
+        if (code == 0x002D || code == 0xFF0D ||
+            code == 0x2212 || code == 0x2015 ||
+            code == 0x2010 || code == 0x2011) {
+
+            normalized.append(u'-');
+
+        } else if (code >= 0xFF10 && code <= 0xFF19) {
+
+            normalized.append(
+                QChar(u'0' + (code - 0xFF10))
+            );
+
+        } else {
+            normalized.append(ch);
+        }
+    }
+
+    bool ok = false;
+
+    const int value = normalized.toInt(&ok);
+
+    return ok ? value : 0;
+}
+

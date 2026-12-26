@@ -62,15 +62,34 @@ QuarterStartOverrideDialog::QuarterStartOverrideDialog(
     onFiscalYearChanged(ui->comboFiscalYear->currentIndex());
  
     // ===== フラグ復元 =====
-    ui->checkBox->setChecked(settings.checked[Constants::KEY_TRACK_NUMBER]);
-    ui->checkBox_2->setChecked(settings.checked[Constants::KEY_TRACK_NUMBER2]);
+    auto &settings = Settings::instance();
+
+    ui->checkBox->setChecked(
+        settings.checked[Constants::KEY_TRACK_NUMBER]
+    );
+    
+    ui->checkBox_3->setChecked(
+        settings.checked[Constants::KEY_TRACK_NUMBER_FROM_TITLE]
+    );
+
+    ui->checkBox_2->setChecked(
+        settings.checked[Constants::KEY_TRACK_NUMBER2]
+    );
     
 }
 
-void ScrambleDialog::applyFlags()
+void QuarterStartOverrideDialog::applyFlags()
 {
-    settings.checked[Constants::KEY_TRACK_NUMBER] = ui->checkBox->isChecked();
-    settings.checked[Constants::KEY_TRACK_NUMBER2] = ui->checkBox_2->isChecked();
+    auto &settings = Settings::instance();
+
+    settings.checked[Constants::KEY_TRACK_NUMBER] =
+        ui->checkBox->isChecked();
+
+    settings.checked[Constants::KEY_TRACK_NUMBER_FROM_TITLE] =
+        ui->checkBox_3->isChecked();
+        
+    settings.checked[Constants::KEY_TRACK_NUMBER2] =
+        ui->checkBox_2->isChecked();
 }
 
 QuarterStartOverrideDialog::~QuarterStartOverrideDialog()
@@ -112,11 +131,18 @@ void QuarterStartOverrideDialog::initializeFiscalYears()
 {
     const int currentFiscalYear =
         NHKCalendar::getFiscalYear(QDate::currentDate());
-
+/*
     constexpr int YEAR_RANGE = 5;
 
     for (int year = currentFiscalYear - YEAR_RANGE;
          year <= currentFiscalYear + YEAR_RANGE;
+         ++year) {
+*/
+    constexpr int PAST_YEAR_RANGE = 1;
+    constexpr int FUTURE_YEAR_RANGE = 5;
+
+    for (int year = currentFiscalYear - PAST_YEAR_RANGE;
+         year <= currentFiscalYear + FUTURE_YEAR_RANGE;
          ++year) {
 
         ui->comboFiscalYear->addItem(
@@ -498,6 +524,12 @@ bool QuarterStartOverrideDialog::saveOverrides()
             return false;
         }
     }
+
+    // チェックボックスの状態をSettingsに反映
+    applyFlags();
+
+    // iniファイルに保存
+    Settings::instance().save();
 
     m_dirtyYears.clear();
 

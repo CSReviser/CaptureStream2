@@ -24,6 +24,7 @@
 #include "settings.h"
 #include "ffmpegcapabilities.h"
 #include "utility.h"
+#include "nhkcalendar.h"
 #include <QSettings>
 #include <QDir>
 #include <QProcess>
@@ -176,6 +177,9 @@ void Settings::save()
 {
     if (settingsDeleted)
         return;
+        
+    // 不要になった年度別Q開始日補正情報を整理
+    cleanupQuarterStartOverrides();
         
     QSettings ini(iniFilePath(), QSettings::IniFormat);
 
@@ -785,3 +789,37 @@ Settings::quarterStartOverrides() const
 
     return result;
 }
+
+void Settings::cleanupQuarterStartOverrides()
+{
+    const int currentFiscalYear =
+        NHKCalendar::getFiscalYear(QDate::currentDate());
+
+    const int oldestFiscalYear =
+        currentFiscalYear - 1;
+
+    QSettings settings(m_iniFilePath, QSettings::IniFormat);
+
+    settings.beginGroup("QuarterStartOverrides");
+
+    const QStringList groups = settings.childGroups();
+
+    for (const QString& group : groups) {
+
+        bool ok = false;
+        const int fiscalYear = group.toInt(&ok);
+
+        if (!ok || fiscalYear <= 0) {
+            continue;
+        }
+
+        if (fiscalYear < oldestFiscalYear) {
+            settings.remove(group);
+        }
+    }
+
+    settings.endGroup();
+
+    settings.sync();
+}
+

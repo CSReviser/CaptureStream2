@@ -96,6 +96,12 @@ const ProgramDefinition FeatureSettings[] = {
       nullptr, nullptr, false, false,
       nullptr, nullptr, false, false,
       "checkBox_track_number2" },
+      
+    { ProgramDefinition::Kind::Feature,
+      KEY_TRACK_NUMBER_FROM_TITLE, false,
+      nullptr, nullptr, false, false,
+      nullptr, nullptr, false, false,
+      "checkBox_track_number1" },
    
     { ProgramDefinition::Kind::Feature,
       KEY_AUTO_CORRECT_HDATE,  true,
