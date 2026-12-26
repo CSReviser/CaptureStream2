@@ -1,6 +1,6 @@
 ## 語学講座CS2    
 ## [NHKゴガク](https://www.nhk.jp/g/gogaku/) 　
-* **[「NHKゴガク 語学講座アプリ」サービス終了](https://www.nhk.jp/g/gogaku/blog/1sxdndpprml)**
+* **[「NHKゴガク 語学講座アプリ」サービス終了](https://www.nhk.jp/g/gogaku/blog/1sxdndppr/)**
 * **[「NHKゴガク 語学講座アプリ」から「NHK ONE らじる★らじる」への移行をお願いいたします](https://www.nhk.jp/g/gogaku/blog/kyfxn4qe4f_p/)**
 * **[【NHK語学】【動画で解説】「らじる★らじる」をぜひお使いください！](https://www.nhk.jp/g/gogaku/blog/8pkkz1xbx0d/)**
 
@@ -154,7 +154,7 @@
 
 ### 2027年度語学講座関連情報：
 * **[NHK ONE for School全面リニューアル](https://edu.web.nhk/school/info/14908.html)**
-* **[「NHKゴガク 語学講座アプリ」サービス終了](https://www.nhk.jp/g/gogaku/blog/1sxdndpprml)**
+* **[「NHKゴガク 語学講座アプリ」サービス終了](https://www.nhk.jp/g/gogaku/blog/1sxdndppr/)**
 * **[「NHKゴガク 語学講座アプリ」から「NHK ONE らじる★らじる」への移行をお願いいたします](https://www.nhk.jp/g/gogaku/blog/kyfxn4qe4f_p/)**
 * **[語学番組の配信期間延長とNHKゴガクアプリの終了のおしらせ](https://www.nhk.or.jp/radio/magazine/article/radiru-info/inf20261223.html)**
 
