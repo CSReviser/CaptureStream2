@@ -182,7 +182,7 @@
 * **[NHK ONE for School全面リニューアル](https://edu.web.nhk/school/info/14908.html)**
 
 ### 2026年04月01日：
-* **[「NHKゴガク 語学講座アプリ」サービス終了](hhttps://www.nhk.jp/g/gogaku/blog/1sxdndppr/)**
+* **[「NHKゴガク 語学講座アプリ」サービス終了](https://www.nhk.jp/g/gogaku/blog/1sxdndppr/)**
 * **[「NHKゴガク 語学講座アプリ」から「NHK ONE らじる★らじる」への移行をお願いいたします](https://www.nhk.jp/g/gogaku/blog/kyfxn4qe4f_p/)**
 
 
