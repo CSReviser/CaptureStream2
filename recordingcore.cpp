@@ -991,7 +991,8 @@ void RecordingCore::run() {
 		if ( m_cancelRequested || isCanceled )  break;			
 		QString Xml_koza = "";
    		Xml_koza = map.value( ProgList[i] );
-		if ( Xml_koza == "" || !(runtime.flag( QString::fromUtf8( Constants::KEY_LAST_WEEK ))) || runtime.flag( QString::fromUtf8( Constants::KEY_BOTH_WEEKS )) ) {
+		if ( Xml_koza == "" || (!(runtime.flag( QString::fromUtf8( Constants::KEY_LAST_WEEK ))) && runtime.recordingPeriod() != RecordingPeriod::Days7To14)
+					|| runtime.flag( QString::fromUtf8( Constants::KEY_BOTH_WEEKS )) ) {
 		   	QStringList fileList2;
 			QStringList kouzaList2;
 			QStringList file_titleList;
@@ -1046,7 +1047,8 @@ void RecordingCore::run() {
 		}
 			
 //		if ( Xml_koza != "" && (Utility::option_check( "-z" ) || Utility::option_check( "-b" ))) {
-		if ( Xml_koza != "" && (runtime.flag( QString::fromUtf8( Constants::KEY_LAST_WEEK )) || runtime.flag( QString::fromUtf8( Constants::KEY_BOTH_WEEKS )) )) {
+		if ( Xml_koza != "" && (runtime.flag( QString::fromUtf8( Constants::KEY_LAST_WEEK )) || runtime.flag( QString::fromUtf8( Constants::KEY_BOTH_WEEKS ))
+						|| runtime.recordingPeriod() == RecordingPeriod::Days7To14  )) {
 			QStringList Xml_koza_List; Xml_koza_List.clear();
 			if ( multimap.contains( ProgList[i] ) )
 				Xml_koza_List += multimap.values( ProgList[i] );

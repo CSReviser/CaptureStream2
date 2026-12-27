@@ -1640,7 +1640,7 @@ void MainWindow::setupRecordingPeriodComboBox()
     );
 
     ui->comboBox_recordingPeriod->addItem(
-        "１～２週間前",
+        "１～２週間前 ［前週］",
         static_cast<int>(RecordingPeriod::Days7To14)
     );
 
@@ -1669,7 +1669,7 @@ void MainWindow::setupRecordingPeriodComboBox()
          ++i) {
 
         ui->comboBox_recordingCount->addItem(
-            QString("%1回").arg(i),
+            QString("%1回").arg(Utility::toFullWidthDigits(i)),
             i
         );
     }

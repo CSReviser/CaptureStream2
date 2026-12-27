@@ -71,6 +71,7 @@ namespace Utility {
 	QString loadBuiltInStyleSheet( const QString &theme);
 	QIcon loadBuiltInIcon(const QString &theme);
 	QString formatTrackNumber(int trackNumber);
+	QString toFullWidthDigits(int value);
 #ifdef Q_OS_MACOS
 	bool isAppTranslocated();
 #endif

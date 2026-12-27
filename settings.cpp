@@ -298,11 +298,13 @@ void Settings::save()
      // ===== Recording =====
     ini.beginGroup("Recording");
 
+
+if (recordingPeriod <= RecordingPeriod::Last7Days ){	
     ini.setValue(
         Constants::KEY_RECORDING_PERIOD,
         static_cast<int>(recordingPeriod)
     );
-
+}
     ini.setValue(
         Constants::KEY_RECORDING_COUNT,
         recordingCount

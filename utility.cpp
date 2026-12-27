@@ -853,3 +853,13 @@ QString Utility::formatTrackNumber(int trackNumber)
 
     return QStringLiteral("%1").arg(trackNumber, 3, 10, QLatin1Char('0'));
 }
+
+QString Utility::toFullWidthDigits(int value) {
+    QString s = QString::number(value);
+    for (QChar &ch : s) {
+        if (ch >= QLatin1Char('0') && ch <= QLatin1Char('9')) {
+            ch = QChar(u'０' + (ch.unicode() - u'0'));
+        }
+    }
+    return s;
+}
