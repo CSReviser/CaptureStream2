@@ -116,7 +116,7 @@
 
 ***
 ### ＜開発テスト版＞
-* **[2026/11/２4テスト版(Qt6.12.1対応他)](./test_release)**
+* **[2026/12/27テスト版(回数指定機能追加他、2027年度準備)](./test_release)**
 ### ※バグ報告などは[こちら](https://github.com/CSReviser/CaptureStream2/discussions/35)に投稿してください。
 #### 　　　　　　
 
