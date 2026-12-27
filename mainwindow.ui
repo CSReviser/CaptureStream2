@@ -209,30 +209,30 @@
      </item>
      <item row="15" column="0">
       <layout class="QHBoxLayout" name="horizontalLayout_32">
-       <item>
-        <widget class="QCheckBox" name="checkBox_next_week2">
-         <property name="sizePolicy">
-          <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-           <horstretch>0</horstretch>
-           <verstretch>0</verstretch>
-          </sizepolicy>
-         </property>
-         <property name="font">
-          <font>
-           <pointsize>11</pointsize>
-          </font>
-         </property>
-         <property name="text">
-          <string>[前週]放送翌週月曜(10時)から１週間</string>
-         </property>
-         <property name="checkable">
-          <bool>true</bool>
-         </property>
-         <property name="checked">
-          <bool>false</bool>
-         </property>
-        </widget>
-       </item>
+      <item>
+       <widget class="QComboBox" name="comboBox_recordingPeriod">
+        <property name="font">
+         <font>
+          <pointsize>11</pointsize>
+         </font>
+        </property>
+        <property name="minimumWidth">
+         <number>150</number>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QComboBox" name="comboBox_recordingCount">
+        <property name="font">
+         <font>
+          <pointsize>11</pointsize>
+         </font>
+        </property>
+        <property name="minimumWidth">
+         <number>90</number>
+        </property>
+       </widget>
+      </item>
       </layout>
      </item>
      <item row="15" column="1">

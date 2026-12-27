@@ -145,6 +145,9 @@ private:
 	void showLatestVersion(const QString& latestVersion);
 	int compareVersions(const QString& version1, const QString& version2);
 	
+	void setupRecordingPeriodComboBox();
+	bool last_week2 = false;
+	
 // ===== Appearance =====
 	void applyApplicationAppearance();
 	void setApplicationStyleSheet();

@@ -39,6 +39,7 @@
 #include "programresolver.h"
 #include "appearancedialog.h"
 #include "quarterstartoverridedialog.h"
+#include "recordingperiod.h"
 
 #include <QRegularExpression>
 #include <QMessageBox>
@@ -305,7 +306,7 @@ QTimer::singleShot(
 	
 	setupLatestVersionLabel();
 	setupUpdateMenu();
-
+	setupRecordingPeriodComboBox();	
 	//action = new QAction( QString::fromUtf8( "スクランブル文字列..." ), this );
 	//connect( action, SIGNAL( triggered() ), this, SLOT( customizeScramble() ) );
 	//customizeMenu->addAction( action );
@@ -1423,8 +1424,10 @@ QString MainWindow::convertWinePathToUnixAuto(const QString &winePath)
 
 bool MainWindow::guiFlagValue(const QString& key) const
 {
-    if (key == Constants::KEY_LAST_WEEK)   return ui->checkBox_next_week2->isChecked();
+//    if (key == Constants::KEY_LAST_WEEK)   return ui->checkBox_next_week2->isChecked();
 //   if (key == Constants::KEY_PROGRAM_LIST)return programList_all;
+
+    if (key == Constants::KEY_LAST_WEEK)   return last_week2;
     if (key == Constants::KEY_NOGUI)       return false; // GUIでは常にfalse
 
     return false;
@@ -1617,3 +1620,167 @@ int MainWindow::compareVersions(
     return QVersionNumber::compare(v1, v2);
 }
 
+void MainWindow::setupRecordingPeriodComboBox()
+{
+    Settings& settings = Settings::instance();
+
+    // =====================================
+    // 期間選択
+    // =====================================
+    ui->comboBox_recordingPeriod->clear();
+
+    ui->comboBox_recordingPeriod->addItem(
+        "直近Ｎ回分",
+        static_cast<int>(RecordingPeriod::LatestCount)
+    );
+
+    ui->comboBox_recordingPeriod->addItem(
+        "直近１週間",
+        static_cast<int>(RecordingPeriod::Last7Days)
+    );
+
+    ui->comboBox_recordingPeriod->addItem(
+        "１～２週間前",
+        static_cast<int>(RecordingPeriod::Days7To14)
+    );
+
+    ui->comboBox_recordingPeriod->addItem(
+        "２～３週間前",
+        static_cast<int>(RecordingPeriod::Days14To21)
+    );
+
+    ui->comboBox_recordingPeriod->addItem(
+        "３～４週間前",
+        static_cast<int>(RecordingPeriod::Days21To28)
+    );
+
+    ui->comboBox_recordingPeriod->addItem(
+        "全期間",
+        static_cast<int>(RecordingPeriod::All)
+    );
+
+    // =====================================
+    // 回数選択
+    // =====================================
+    ui->comboBox_recordingCount->clear();
+
+    for (int i = RecordingPeriodConfig::MIN_COUNT;
+         i <= RecordingPeriodConfig::MAX_COUNT;
+         ++i) {
+
+        ui->comboBox_recordingCount->addItem(
+            QString("%1回").arg(i),
+            i
+        );
+    }
+
+    // =====================================
+    // Settingsから保存済み設定を読み込む
+    // =====================================
+
+    const RecordingPeriod period =
+        settings.getRecordingPeriod();
+
+    const int count =
+        settings.getRecordingCount();
+
+    // 期間を反映
+    int periodIndex =
+        ui->comboBox_recordingPeriod->findData(
+            static_cast<int>(period)
+        );
+
+    if (periodIndex < 0) {
+        periodIndex =
+            ui->comboBox_recordingPeriod->findData(
+                static_cast<int>(
+                    RecordingPeriodConfig::DEFAULT_PERIOD
+                )
+            );
+    }
+
+    ui->comboBox_recordingPeriod->setCurrentIndex(
+        periodIndex
+    );
+
+    // 回数を反映
+    int countIndex =
+        ui->comboBox_recordingCount->findData(count);
+
+    if (countIndex < 0) {
+        countIndex =
+            ui->comboBox_recordingCount->findData(
+                RecordingPeriodConfig::DEFAULT_COUNT
+            );
+    }
+
+    ui->comboBox_recordingCount->setCurrentIndex(
+        countIndex
+    );
+
+    // =====================================
+    // 回数選択の有効・無効
+    // =====================================
+
+    ui->comboBox_recordingCount->setEnabled(
+        period == RecordingPeriod::LatestCount
+    );
+
+    // =====================================
+    // 期間変更時
+    // =====================================
+
+    connect(
+        ui->comboBox_recordingPeriod,
+        &QComboBox::currentIndexChanged,
+        this,
+        [this](int index) {
+
+            if (index < 0)
+                return;
+
+            Settings& settings = Settings::instance();
+
+            const auto period =
+                static_cast<RecordingPeriod>(
+                    ui->comboBox_recordingPeriod
+                        ->itemData(index).toInt()
+                );
+	 if ( period == RecordingPeriod::Days7To14 ) last_week2 = true;
+            // Settingsを更新
+            settings.setRecordingPeriod(period);
+
+            // INIファイルに保存
+            settings.save();
+
+            // 回数選択の有効・無効を更新
+            ui->comboBox_recordingCount->setEnabled(
+                period == RecordingPeriod::LatestCount
+            );
+        }
+    );
+
+    // =====================================
+    // 回数変更時
+    // =====================================
+
+connect(
+    ui->comboBox_recordingCount,
+    &QComboBox::currentIndexChanged,
+    this,
+    [this](int index) {
+
+        if (index < 0)
+            return;
+
+        Settings& settings = Settings::instance();
+
+        const int count =
+            ui->comboBox_recordingCount
+                ->itemData(index).toInt();
+
+        settings.setRecordingCount(count);
+        settings.save();
+    }
+);
+}

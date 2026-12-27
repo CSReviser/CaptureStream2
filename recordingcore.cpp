@@ -1022,9 +1022,22 @@ void RecordingCore::run() {
 						k = 1;
 					}
 				}
-		
+
 				if ( fileList2.count() && fileList2.count() == kouzaList2.count() && fileList2.count() == hdateList2.count() ) {
-					for ( int j = 0; j < fileList2.count(); j++ ){
+
+			// 録音開始位置
+				int startIndex = 0;
+
+			// 直近N回分が指定されている場合
+				if (runtime.recordingPeriod() == RecordingPeriod::LatestCount) {
+
+				    const int count = runtime.recordingCount();
+
+				    startIndex = qMax(0, fileList2.count() - count);
+				}
+
+					for (int j = startIndex; j < fileList2.count(); j++) {
+//					for ( int j = 0; j < fileList2.count(); j++ ){
 						if ( fileList2[j] == "" || fileList2[j] == "null" ) continue;
 						captureStream_json( kouzaList2[j], hdateList2[j], fileList2[j], yearList[j], file_titleList[j], dupnmbList[j], site_id_List[n] );
 					}
