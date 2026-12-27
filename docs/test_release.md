@@ -23,6 +23,18 @@
 * ### **[CaptureStream2-AppImage-x64-20261227.zip 【AppImage版】](https://github.com/CSReviser/cs2-builder/releases/download/20261227/CaptureStream2-AppImage-x64-20261227.zip)**
 * ### **[CaptureStream2-ubuntu-20261227.zip 【ubuntu版】](https://github.com/CSReviser/cs2-builder/releases/download/20261227/CaptureStream2-ubuntu-20261227.zip)**
 * ### **[CaptureStream2-AppImage-arm64-20261227.zip 【ARM64bit版】](https://github.com/CSReviser/cs2-builder/releases/download/20261227/CaptureStream2-AppImage-arm64-20261227.zip)**
+#### 
+#### 　　　　　
+#### 　
+
+
+* **最新N回指定**
+<img width="272" height="176" src="https://github.com/user-attachments/assets/22a82edd-5003-482d-94a1-d6ee9c4a44a8" />
+
+* **週単位期間指定**
+    * **※週単位期間指定は機能しません.UIのみ変更です。[前週]はプルダウンメニューで選択してください。**
+    * **[前週]機能は2027年度削除します。**
+<img width="271" height="141" src="https://github.com/user-attachments/assets/6e9fa3e8-1c3d-439e-998f-5dd42c040b47" />
 
 #### 　　　　　
 #### 　　
