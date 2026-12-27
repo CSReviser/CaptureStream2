@@ -29,6 +29,7 @@
 
 
 * **最新N回指定**
+    * **※この機能は毎日録音する場合に１〜２回程度を設定する事を想定した機能です。**
 <img width="272" height="176" src="https://github.com/user-attachments/assets/22a82edd-5003-482d-94a1-d6ee9c4a44a8" />
 
 * **週単位期間指定**
