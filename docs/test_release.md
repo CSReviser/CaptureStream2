@@ -32,7 +32,8 @@
     * **※この機能は毎日録音する場合に１〜２回程度を設定する事を想定した機能です。**
     * **※配信回よりも多い数を指定してもエラーになりません。対象番組の最大回数を対象にします。**
 
-<img width="272" height="176" src="https://github.com/user-attachments/assets/22a82edd-5003-482d-94a1-d6ee9c4a44a8" />
+
+      <img width="272" height="176" src="https://github.com/user-attachments/assets/22a82edd-5003-482d-94a1-d6ee9c4a44a8" />
 
 * **週単位期間指定**
     * **※週単位期間指定は機能しません.UIのみ変更です。**
@@ -40,7 +41,9 @@
     * **[前週]はプルダウンメニューで選択してください。**
     * **[前週]機能は2027年度削除します。**
 
-<img width="271" height="141" src="https://github.com/user-attachments/assets/6e9fa3e8-1c3d-439e-998f-5dd42c040b47" />
+
+      <img width="271" height="141" src="https://github.com/user-attachments/assets/6e9fa3e8-1c3d-439e-998f-5dd42c040b47" />
+
 
 * **※設定状態の保存復元は「最近N回分」「最近１週間」のみです。**
 #### 　　　　　
