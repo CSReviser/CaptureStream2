@@ -23,9 +23,9 @@
 * ### **[CaptureStream2-AppImage-x64-20261227.zip 【AppImage版】](https://github.com/CSReviser/cs2-builder/releases/download/20261227/CaptureStream2-AppImage-x64-20261227.zip)**
 * ### **[CaptureStream2-ubuntu-20261227.zip 【ubuntu版】](https://github.com/CSReviser/cs2-builder/releases/download/20261227/CaptureStream2-ubuntu-20261227.zip)**
 * ### **[CaptureStream2-AppImage-arm64-20261227.zip 【ARM64bit版】](https://github.com/CSReviser/cs2-builder/releases/download/20261227/CaptureStream2-AppImage-arm64-20261227.zip)**
-#### 
 #### 　　　　　
-#### 　
+#### 　　　　　
+
 
 
 * **最新N回指定**
