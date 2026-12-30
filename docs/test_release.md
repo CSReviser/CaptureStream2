@@ -26,6 +26,7 @@
 #### 　　　　　
 #### 　　　　　
 
+<img width="546" height="539" src="https://github.com/user-attachments/assets/efc46e5e-56d1-4357-952b-6c29d890fcfb" />
 
 
 * **最新N回指定**
