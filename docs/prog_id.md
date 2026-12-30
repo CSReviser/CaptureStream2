@@ -7,6 +7,7 @@
 ### 1. カスタマイズメニューの「番組ID指定録音...」をクリックします。            
   
   <img width="175" src="https://github.com/user-attachments/assets/00b10ab2-c0a9-4ca5-ab54-5792e88de439" border="1">
+
 ## 　　　　　  
   
 ### 2. 「番組ID入力」画面が開いたら、番組ID（半角英数字10桁＋「_01」）を入力します。    
