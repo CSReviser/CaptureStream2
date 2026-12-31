@@ -6,14 +6,17 @@
 
 ### 1. カスタマイズメニューの［外観設定...］をクリックします。           
   
-  <img width="175" src="https://github.com/user-attachments/assets/00b10ab2-c0a9-4ca5-ab54-5792e88de439" border="1">
+  <img width="175" src="https://github.com/user-attachments/assets/28853758-e760-4d31-826a-7a662be27fe3" />
+
 
 ## 　　　　　  
   
 ### 2. ［テーマ］のプルダウンメニューから、使いたい色のテーマを選びます。
 
 
-  <img width="200" alt="image" src="https://github.com/user-attachments/assets/53ce7565-701b-41b1-8ae6-0e1514a3b057" />
+  <img width="366" src="https://github.com/user-attachments/assets/4096371f-57c2-4255-9bb3-68758e7f8e59" />
+
+
 ## 　　　　　  
   
 ### ⒊ ［スタイルシート］の［外部スタイルシートを使用する］チェックボックスをオフにします（初期設定はオン）。 
