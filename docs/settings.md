@@ -12,6 +12,7 @@
 * **[［前週］チェックボックス](./last_week)**
 * **[サムネイルを付ける](./thumbnail)**
 * **[ファイル名のカスタマイズ設定](./file_name)**
+* **[外観設定](./style_setting)**
 * **[ffmpegパス設定](./SETTING_ffmpeg)**
 * **[番組ID指定録音](./prog_id)**
 * **[タスクスケジューラの設定方法(Windows)](./scheduler-win)**
