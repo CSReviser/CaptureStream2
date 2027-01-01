@@ -169,6 +169,9 @@
 ### 2027年01月14日：
 * **[Qt6.12.2リリース予定](https://wiki.qt.io/Qt_6.12_Release)**
 
+### 2027年01月15日：
+* **[NHKゴガクアプリ アプリストアでのダウンロード終了](https://www.nhk.jp/g/gogaku/blog/1sxdndppr/)**
+
 ### 2027年02月上旬〜中旬：
 * **2027年度語学講座情報収集**
 
@@ -180,6 +183,9 @@
 
 ### 2027年03月末〜04月頭頃：
 * **[NHK ONE for School全面リニューアル](https://edu.web.nhk/school/info/14908.html)**
+
+### 2026年03月29日：
+* **2027年度 NHK語学講座放送開始**
 
 ### 2026年04月01日：
 * **[「NHKゴガク 語学講座アプリ」サービス終了](https://www.nhk.jp/g/gogaku/blog/1sxdndppr/)**
