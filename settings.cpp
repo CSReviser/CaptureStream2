@@ -299,7 +299,7 @@ void Settings::save()
     ini.beginGroup("Recording");
 
 
-if (recordingPeriod <= RecordingPeriod::Last7Days || recordingPeriod <= RecordingPeriod::All ){	
+if (recordingPeriod <= RecordingPeriod::Last7Days || recordingPeriod == RecordingPeriod::All ){	
     ini.setValue(
         Constants::KEY_RECORDING_PERIOD,
         static_cast<int>(recordingPeriod)

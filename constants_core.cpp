@@ -27,7 +27,7 @@ namespace Constants {
 
     // ===== アプリ情報 =====
     const char* const AppName    = "語学講座ＣＳ２";
-    const char* const AppVersion = "2027/01/02";
+    const char* const AppVersion = "2027/01/03";
     const char* const KEY_LATEST_VERSION = "late6tVersion";
 
     // ===== INI ファイル名 =====
