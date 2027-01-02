@@ -1,6 +1,6 @@
 /*
 	Copyright (C) 2009-2014 jakago
-	Copyright (C) 2018-2026 CSReviser Team
+	Copyright (C) 2018-2027 CSReviser Team
 
 	This file is part of CaptureStream2, the recorder to support HLS for 
 	NHK radio language courses.
@@ -27,7 +27,7 @@ namespace Constants {
 
     // ===== アプリ情報 =====
     const char* const AppName    = "語学講座ＣＳ２";
-    const char* const AppVersion = "2026/12/27";
+    const char* const AppVersion = "2027/01/02";
     const char* const KEY_LATEST_VERSION = "late6tVersion";
 
     // ===== INI ファイル名 =====

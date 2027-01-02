@@ -1,6 +1,6 @@
 /*
 	Copyright (C) 2009-2014 jakago
-	Copyright (C) 2018-2026 CSReviser Team
+	Copyright (C) 2018-2027 CSReviser Team
 
 	This file is part of CaptureStream2, the recorder to support HLS for 
 	NHK radio language courses.
@@ -37,6 +37,7 @@
 #include "legacyformatengine.h"
 #include "filenameutility.h"
 #include "nhkcalendar.h"
+#include "recordingrange.h"
 
 #include <QRegularExpression>
 #include <QCheckBox>
@@ -991,7 +992,7 @@ void RecordingCore::run() {
 		if ( m_cancelRequested || isCanceled )  break;			
 		QString Xml_koza = "";
    		Xml_koza = map.value( ProgList[i] );
-		if ( Xml_koza == "" || (!(runtime.flag( QString::fromUtf8( Constants::KEY_LAST_WEEK ))) && runtime.recordingPeriod() != RecordingPeriod::Days7To14)
+		if ( Xml_koza == "" || !(runtime.flag( QString::fromUtf8( Constants::KEY_LAST_WEEK ))) 
 					|| runtime.flag( QString::fromUtf8( Constants::KEY_BOTH_WEEKS )) ) {
 		   	QStringList fileList2;
 			QStringList kouzaList2;
@@ -1036,8 +1037,17 @@ void RecordingCore::run() {
 
 				    startIndex = qMax(0, fileList2.count() - count);
 				}
+				
+					const RecordingRange range =
+					    RecordingRangeUtil::getRecordingRange(
+					        runtime.recordingPeriod(),
+					        yearList,
+					        hdateList2,
+					        runtime.recordingCount()
+					    );
 
-					for (int j = startIndex; j < fileList2.count(); j++) {
+					for (int j = range.start; j < range.end; ++j) {		
+//					for (int j = startIndex; j < fileList2.count(); j++) {
 //					for ( int j = 0; j < fileList2.count(); j++ ){
 						if ( fileList2[j] == "" || fileList2[j] == "null" ) continue;
 						captureStream_json( kouzaList2[j], hdateList2[j], fileList2[j], yearList[j], file_titleList[j], dupnmbList[j], site_id_List[n] );
