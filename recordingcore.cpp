@@ -783,7 +783,7 @@ bool RecordingCore::captureStream_json( QString kouza, QString hdate, QString fi
 	if (runtime.flag( QString::fromUtf8( Constants::KEY_TRACK_NUMBER_FROM_TITLE )))
 	    trackNumber = NHKCalendar::getTrackNumberFromTitle(
 		        programId,
-		        id3tagTitleA
+		        title
 		    );
 		    
 	if (trackNumber == 0) {

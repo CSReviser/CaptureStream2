@@ -1,6 +1,6 @@
 /*
 	Copyright (C) 2009-2014 jakago
-	Copyright (C) 2018-2026 CSReviser Team
+	Copyright (C) 2018-2027 CSReviser Team
 
 	This file is part of CaptureStream2, the recorder to support HLS for 
 	NHK radio language courses.
@@ -411,6 +411,7 @@ const QStringList TRACK_NUMBER_FROM_TITLE_PROGRAM_IDS = {
     PROGRAM_ID_RUSSIAN_UP,
     PROGRAM_ID_RUSSIAN_LOW,
     PROGRAM_ID_HANGEUL,
+    PROGRAM_ID_PORTUGUESE,
 
 };
 

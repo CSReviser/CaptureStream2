@@ -1,6 +1,6 @@
 /*
 	Copyright (C) 2009-2014 jakago
-	Copyright (C) 2018-2026 CSReviser Team
+	Copyright (C) 2018-2027 CSReviser Team
 
 	This file is part of CaptureStream2, the recorder to support HLS for 
 	NHK radio language courses.
@@ -24,6 +24,7 @@
 #include "nhkcalendar.h"
 #include "constants_trackrules.h"
 #include <QRegularExpression>
+#include <QDebug>
 
 // ========================================
 // XML → NHKBroadcastDate
