@@ -200,15 +200,16 @@ QString Settingsdialog::updateSpecial(int index, const QString &currentText)
     QString oldValue = settings.ids[p.keyId];
 
     // 変更なし → 何もせず返す
-    if (oldValue == newValue)
-        return newValue;
+//    if (oldValue == newValue)
+//        return newValue;
 
+    if (oldValue != newValue) {
     // ID 更新
-    settings.ids[p.keyId] = newValue;
+	    settings.ids[p.keyId] = newValue;
 
     // checked を false にする
-    settings.checked[p.keyChecked] = false;
-
+	    settings.checked[p.keyChecked] = false;
+    }
     // タイトル更新（id_map → 番組名）
     auto &repo = ProgramRepository::instance();
     QString label_tmp;
@@ -218,7 +219,9 @@ QString Settingsdialog::updateSpecial(int index, const QString &currentText)
         label_tmp = repo.id_map.value(newValue);
     }
     label_tmp = repo.normalizeProgramName(label_tmp);
-    settings.labels[p.keyLabel] = label_tmp;
+    
+    if ( !label_tmp.isEmpty() )
+    	settings.labels[p.keyLabel] = label_tmp;
     
     settings.save();   // INI に書き込み
     return newValue;

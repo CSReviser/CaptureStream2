@@ -134,7 +134,7 @@ static int getHalfYearWithOverride(
     const QDate& date,
     const QMap<int, std::array<QDate, 4>>& overrides);
   
-int getTrackNumberFromTitle(
+static int getTrackNumberFromTitle(
     const QString& programId,
     const QString& title);
                      

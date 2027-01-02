@@ -777,8 +777,24 @@ bool RecordingCore::captureStream_json( QString kouza, QString hdate, QString fi
 	      	req.thumbnail.imagePath	 = repo.thumbnail_map.value(key);
 	} 
 
-	const int trackNumber = NHKCalendar::getTrackNumber(programId, onair,
-        							runtime.quarterStartOverrides() );
+//	const int trackNumber_tmp = NHKCalendar::getTrackNumber(programId, onair,
+//        							runtime.quarterStartOverrides() );
+ 	int trackNumber = 0;
+	if (runtime.flag( QString::fromUtf8( Constants::KEY_TRACK_NUMBER_FROM_TITLE )))
+	    trackNumber = NHKCalendar::getTrackNumberFromTitle(
+		        programId,
+		        id3tagTitleA
+		    );
+		    
+	if (trackNumber == 0) {
+	    trackNumber =
+	        NHKCalendar::getTrackNumber(
+	            programId, 
+	            onair,
+	            runtime.quarterStartOverrides()
+	        );
+	}
+
 	req.input.inputPath = filem3u8aA;
 	req.outputPath = dstPathA.normalized(QString::NormalizationForm_C);
 	req.includeOutputPath = false;
